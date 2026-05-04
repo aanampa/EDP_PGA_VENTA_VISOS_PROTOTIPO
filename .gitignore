@@ -5,12 +5,14 @@
 *.tmp
 *.bak
 
-# Capturas de pantalla (no son parte del prototipo funcional)
-*.png
-*.jpg
-*.jpeg
-*.gif
-!prototipo/images/
+# Capturas de pantalla en la raíz (no son parte del prototipo funcional)
+/prototipo/*.png
+/prototipo/*.jpg
+/sdd/*.png
+/sdd/*.jpg
+
+# Imágenes del prototipo (logos, assets) sí se incluyen
+# prototipo/images/ está permitido explícitamente
 
 # Sistemas operativos
 Thumbs.db
