@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mis Solicitudes — Editora Perú</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root{
+  --navy-d:   #151d33;
+  --navy:     #1b2540;
+  --red:      #c8102e;
+  --red-h:    #a30d26;
+  --blue:     #2563eb;
+  --green:    #16a34a;
+  --amber:    #d97706;
+  --indigo:   #6366f1;
+  --gray-900: #0f172a;
+  --gray-700: #334155;
+  --gray-600: #475569;
+  --gray-500: #64748b;
+  --gray-400: #94a3b8;
+  --gray-300: #cbd5e1;
+  --gray-200: #e2e8f0;
+  --gray-100: #f1f5f9;
+  --gray-50:  #f8fafc;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:14px}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--gray-100);color:var(--gray-900);min-height:100vh}
+
+/* ══ NAVBAR ══ */
+.navbar{position:fixed;top:0;left:0;right:0;height:56px;background:#fff;border-bottom:1px solid var(--gray-200);display:flex;align-items:center;z-index:200;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.nav-brand{display:flex;align-items:center;padding:0 20px;height:100%;background:#1b2540;flex-shrink:0;text-decoration:none}
+.nav-brand img{height:26px;width:auto}
+.nav-links{display:flex;align-items:stretch;flex:1;height:100%;padding:0 8px;overflow-x:auto;overflow-y:hidden}
+.nav-link{display:flex;align-items:center;gap:6px;padding:0 14px;font-size:.82rem;font-weight:600;color:var(--gray-600);text-decoration:none;border-bottom:3px solid transparent;white-space:nowrap;transition:all .18s;flex-shrink:0}
+.nav-link:hover{color:var(--gray-900);background:var(--gray-50)}
+.nav-link.active{color:var(--red);border-bottom-color:var(--red)}
+.nav-link.new{color:var(--red);font-weight:700}
+.nav-link.new:hover{background:#fff5f5}
+.nav-right{display:flex;align-items:center;gap:8px;padding:0 16px;flex-shrink:0}
+.nav-user{display:flex;align-items:center;gap:8px;padding:4px 10px;border-radius:8px;cursor:pointer;background:none;border:none;font-family:inherit;transition:background .15s}
+.nav-user:hover{background:var(--gray-100)}
+.nav-avatar{width:28px;height:28px;border-radius:50%;background:var(--navy);display:flex;align-items:center;justify-content:center;color:#fff;font-size:.7rem;font-weight:700;flex-shrink:0}
+.nav-uname{font-size:.82rem;font-weight:600;color:var(--gray-700)}
+.nav-chev{font-size:.6rem;color:var(--gray-400);margin-left:2px}
+.nav-div{width:1px;height:22px;background:var(--gray-200)}
+.nav-logout{display:flex;align-items:center;gap:6px;padding:7px 12px;border-radius:7px;border:1.5px solid var(--gray-200);background:#fff;font-family:inherit;font-size:.8rem;font-weight:600;color:var(--gray-600);cursor:pointer;transition:all .15s;white-space:nowrap}
+.nav-logout:hover{border-color:var(--red);color:var(--red);background:#fff5f5}
+.nav-hamburger{display:none;width:36px;height:36px;border-radius:8px;border:none;background:transparent;color:var(--gray-600);cursor:pointer;font-size:.9rem;margin-right:12px}
+.mobile-menu{display:none;position:fixed;top:56px;left:0;right:0;background:#fff;border-bottom:1px solid var(--gray-200);box-shadow:0 4px 12px rgba(0,0,0,.1);z-index:199;padding:6px 0}
+.mobile-menu.open{display:block}
+.mobile-link{display:flex;align-items:center;gap:10px;padding:11px 20px;font-size:.88rem;font-weight:600;color:var(--gray-700);text-decoration:none;transition:background .15s}
+.mobile-link:hover{background:var(--gray-50)}
+.mobile-link.active{color:var(--red)}
+.mobile-link.new{color:var(--red)}
+.mobile-sep{height:1px;background:var(--gray-200);margin:4px 16px}
+@media(max-width:768px){
+  .nav-links{display:none}
+  .nav-hamburger{display:flex;align-items:center;justify-content:center}
+  .nav-uname{display:none}
+}
+
+/* ══ LAYOUT ══ */
+.page{margin-top:56px;min-height:calc(100vh - 56px);display:flex;flex-direction:column}
+.content{flex:1;padding:24px}
+
+/* ══ PAGE HEADER ══ */
+.ph{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:20px}
+.ph-title{font-size:1.15rem;font-weight:800;color:var(--gray-900)}
+.ph-sub{font-size:.78rem;color:var(--gray-400);margin-top:2px}
+.ph-actions{display:flex;gap:8px}
+.btn-primary{display:inline-flex;align-items:center;gap:7px;padding:9px 16px;background:var(--red);color:#fff;border:none;border-radius:8px;font-family:inherit;font-size:.82rem;font-weight:600;cursor:pointer;transition:all .18s;text-decoration:none;white-space:nowrap}
+.btn-primary:hover{background:var(--red-h);box-shadow:0 4px 10px rgba(200,16,46,.3);transform:translateY(-1px)}
+.btn-outline{display:inline-flex;align-items:center;gap:7px;padding:9px 14px;background:#fff;color:var(--gray-700);border:1.5px solid var(--gray-300);border-radius:8px;font-family:inherit;font-size:.82rem;font-weight:600;cursor:pointer;transition:all .18s;white-space:nowrap}
+.btn-outline:hover{border-color:var(--gray-400);background:var(--gray-50)}
+
+/* ══ FILTERS ══ */
+.filters-bar{background:#fff;border-radius:10px;padding:14px 18px;margin-bottom:16px;box-shadow:0 1px 3px rgba(0,0,0,.06);display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+.filter-group{display:flex;flex-direction:column;gap:4px;min-width:0}
+.filter-group.grow{flex:1;min-width:180px}
+.filter-label{font-size:.7rem;font-weight:600;color:var(--gray-500);text-transform:uppercase;letter-spacing:.5px}
+.filter-input{height:34px;padding:0 10px;border:1.5px solid var(--gray-200);border-radius:7px;font-family:inherit;font-size:.82rem;color:var(--gray-900);background:#fff;outline:none;transition:border-color .15s}
+.filter-input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.1)}
+.search-wrap{position:relative}
+.search-wrap .fi-icon{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--gray-400);font-size:.8rem;pointer-events:none}
+.filter-input.search{padding-left:32px;width:100%}
+.btn-filter{height:34px;padding:0 14px;border-radius:7px;border:none;background:var(--blue);color:#fff;font-family:inherit;font-size:.8rem;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.btn-filter:hover{background:#1d4ed8}
+.btn-clear{height:34px;padding:0 12px;border-radius:7px;border:1.5px solid var(--gray-200);background:#fff;color:var(--gray-500);font-family:inherit;font-size:.8rem;cursor:pointer}
+.btn-clear:hover{border-color:var(--gray-300);color:var(--gray-700)}
+
+/* ══ TABLE CARD ══ */
+.table-card{background:#fff;border-radius:10px;box-shadow:0 1px 3px rgba(0,0,0,.06);overflow:hidden}
+.table-toolbar{display:flex;align-items:center;justify-content:space-between;padding:12px 18px;border-bottom:1px solid var(--gray-100)}
+.table-info{font-size:.78rem;color:var(--gray-500)}
+.table-info strong{color:var(--gray-900)}
+.table-opts{display:flex;gap:6px}
+.tbl-opt-btn{height:30px;padding:0 10px;border-radius:6px;border:1.5px solid var(--gray-200);background:#fff;color:var(--gray-500);font-family:inherit;font-size:.76rem;cursor:pointer;display:flex;align-items:center;gap:5px}
+.tbl-opt-btn:hover{border-color:var(--gray-300);color:var(--gray-700)}
+.tbl-wrap{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;min-width:900px}
+.tbl th{font-size:.68rem;font-weight:700;color:var(--gray-400);text-transform:uppercase;letter-spacing:.7px;padding:10px 14px;text-align:left;background:var(--gray-50);border-bottom:1px solid var(--gray-200);white-space:nowrap}
+.tbl th.sortable{cursor:pointer;user-select:none}
+.tbl th.sortable:hover{color:var(--gray-700)}
+.tbl td{padding:10px 14px;font-size:.8rem;color:var(--gray-700);border-bottom:1px solid var(--gray-100);vertical-align:middle;white-space:nowrap}
+.tbl tbody tr:last-child td{border-bottom:none}
+.tbl tbody tr:hover td{background:#fafbfc}
+.td-exp{font-weight:700;color:var(--gray-900)}
+.td-wrap{white-space:normal;max-width:200px;line-height:1.35}
+
+/* BADGE */
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:99px;font-size:.7rem;font-weight:600;white-space:nowrap}
+.badge::before{content:'';width:5px;height:5px;border-radius:50%;background:currentColor}
+.badge.pendiente{background:#fef3c7;color:#92400e}
+.badge.revision{background:#e0e7ff;color:#3730a3}
+.badge.aprobado{background:#dcfce7;color:#14532d}
+.badge.rechazado{background:#fee2e2;color:#991b1b}
+.badge.enviado{background:#f0f9ff;color:#0369a1}
+.badge.anulado{background:var(--gray-100);color:var(--gray-500)}
+
+/* ROW ACTIONS */
+.row-actions{display:flex;gap:5px}
+.ra-btn{width:28px;height:28px;border-radius:6px;border:1.5px solid var(--gray-200);background:#fff;color:var(--gray-500);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:.75rem;transition:all .15s}
+.ra-btn.view:hover{border-color:#93c5fd;background:#eff6ff;color:var(--blue)}
+.ra-btn.edit:hover{border-color:#6ee7b7;background:#f0fdf4;color:var(--green)}
+.ra-btn.del:hover{border-color:#fca5a5;background:#fff1f2;color:var(--red)}
+
+/* PAGINATION */
+.pagination{display:flex;align-items:center;justify-content:space-between;padding:12px 18px;border-top:1px solid var(--gray-100)}
+.pag-info{font-size:.76rem;color:var(--gray-500)}
+.pag-pages{display:flex;gap:4px;align-items:center}
+.pag-btn{min-width:30px;height:30px;padding:0 6px;border-radius:6px;border:1.5px solid var(--gray-200);background:#fff;color:var(--gray-600);font-family:inherit;font-size:.78rem;font-weight:500;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.pag-btn:hover{border-color:var(--gray-300);background:var(--gray-50)}
+.pag-btn.active{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700}
+.pag-btn:disabled{opacity:.4;cursor:not-allowed}
+.pag-dots{color:var(--gray-400);font-size:.82rem;padding:0 4px}
+
+/* EMPTY */
+.empty-state{text-align:center;padding:48px 24px}
+.empty-icon{font-size:2.2rem;color:var(--gray-300);margin-bottom:12px}
+.empty-title{font-size:.95rem;font-weight:700;color:var(--gray-500);margin-bottom:6px}
+.empty-sub{font-size:.8rem;color:var(--gray-400)}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:500;display:none;align-items:center;justify-content:center;padding:20px}
+.modal-overlay.open{display:flex}
+.modal{background:#fff;border-radius:12px;width:100%;max-width:600px;box-shadow:0 20px 60px rgba(0,0,0,.2);overflow:hidden;animation:slideUp .25s ease}
+@keyframes slideUp{from{transform:translateY(20px);opacity:0}to{transform:translateY(0);opacity:1}}
+.modal-head{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--gray-200)}
+.modal-title{font-size:.95rem;font-weight:700;color:var(--gray-900)}
+.modal-close{width:30px;height:30px;border-radius:6px;border:none;background:var(--gray-100);color:var(--gray-500);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.82rem}
+.modal-close:hover{background:var(--gray-200);color:var(--gray-900)}
+.modal-body{padding:20px;max-height:70vh;overflow-y:auto}
+.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.detail-label{font-size:.7rem;font-weight:700;color:var(--gray-400);text-transform:uppercase;letter-spacing:.6px;margin-bottom:3px}
+.detail-value{font-size:.85rem;font-weight:600;color:var(--gray-900)}
+.detail-full{grid-column:1/-1}
+.modal-foot{display:flex;justify-content:flex-end;gap:8px;padding:14px 20px;border-top:1px solid var(--gray-100)}
+.btn-modal-sec{padding:8px 16px;border-radius:7px;border:1.5px solid var(--gray-300);background:#fff;font-family:inherit;font-size:.82rem;font-weight:600;color:var(--gray-700);cursor:pointer}
+.btn-modal-pri{padding:8px 16px;border-radius:7px;border:none;background:var(--red);font-family:inherit;font-size:.82rem;font-weight:600;color:#fff;cursor:pointer}
+
+/* FOOTER */
+.footer{background:#fff;border-top:1px solid var(--gray-200);padding:11px 24px;display:flex;align-items:center;justify-content:space-between}
+.footer span{font-size:.72rem;color:var(--gray-400)}
+.footer-links{display:flex;gap:16px}
+.footer-links a{font-size:.72rem;color:var(--gray-400);text-decoration:none}
+.footer-links a:hover{color:var(--gray-700)}
+
+@media(max-width:600px){
+  .filters-bar{flex-direction:column}
+  .filter-group{width:100%}
+}
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+  <a class="nav-brand" href="dashboard.html">
+    <img src="images/elperuano_logo.png" alt="El Peruano">
+  </a>
+  <div class="nav-links">
+    <a class="nav-link new" href="tipo_publicacion.html"><i class="fas fa-plus-circle"></i> Nueva Solicitud</a>
+    <a class="nav-link active" href="solicitudes.html">Mis Solicitudes</a>
+    <a class="nav-link" href="#">Administración Usuarios</a>
+    <a class="nav-link" href="#">Mis Datos</a>
+    <a class="nav-link" href="#">Manuales</a>
+  </div>
+  <div class="nav-right">
+    <button class="nav-user">
+      <div class="nav-avatar">AA</div>
+      <span class="nav-uname">aanampa</span>
+      <i class="fas fa-chevron-down nav-chev"></i>
+    </button>
+    <div class="nav-div"></div>
+    <button class="nav-logout" onclick="window.location='login.html'">
+      <i class="fas fa-sign-out-alt"></i> Salir
+    </button>
+  </div>
+  <button class="nav-hamburger" id="hamburger" onclick="toggleMenu()"><i class="fas fa-bars"></i></button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a class="mobile-link new" href="tipo_publicacion.html"><i class="fas fa-plus-circle"></i> Nueva Solicitud</a>
+  <a class="mobile-link active" href="solicitudes.html">Mis Solicitudes</a>
+  <div class="mobile-sep"></div>
+  <a class="mobile-link" href="#">Administración Usuarios</a>
+  <a class="mobile-link" href="#">Mis Datos</a>
+  <a class="mobile-link" href="#">Manuales</a>
+  <div class="mobile-sep"></div>
+  <a class="mobile-link" href="login.html"><i class="fas fa-sign-out-alt"></i> Salir</a>
+</div>
+
+<div class="page">
+<div class="content">
+
+  <div class="ph">
+    <div>
+      <div class="ph-title">Mis Solicitudes</div>
+      <div class="ph-sub">Listado de solicitudes de publicación registradas</div>
+    </div>
+    <div class="ph-actions">
+      <button class="btn-outline" onclick="exportar()"><i class="fas fa-download"></i> Exportar</button>
+      <a class="btn-primary" href="tipo_publicacion.html"><i class="fas fa-plus"></i> Nueva Solicitud</a>
+    </div>
+  </div>
+
+  <div class="filters-bar">
+    <div class="filter-group grow">
+      <div class="filter-label">Buscar</div>
+      <div class="search-wrap">
+        <i class="fas fa-search fi-icon"></i>
+        <input class="filter-input search" type="text" id="fSearch" placeholder="N° orden, cliente, dispositivo...">
+      </div>
+    </div>
+    <div class="filter-group">
+      <div class="filter-label">Tipo Publicación</div>
+      <select class="filter-input" id="fTipo" style="min-width:150px">
+        <option value="">Todos</option>
+        <option>Dispositivos Legales</option>
+        <option>Avisos Judiciales</option>
+        <option>Convocatorias</option>
+        <option>Pérdidas</option>
+        <option>Fe de Erratas</option>
+      </select>
+    </div>
+    <div class="filter-group">
+      <div class="filter-label">Estado</div>
+      <select class="filter-input" id="fEstado" style="min-width:130px">
+        <option value="">Todos</option>
+        <option>Pendiente</option>
+        <option>En Revisión</option>
+        <option>Aprobado</option>
+        <option>Rechazado</option>
+        <option>Enviado</option>
+        <option>Anulado</option>
+      </select>
+    </div>
+    <div class="filter-group">
+      <div class="filter-label">Desde</div>
+      <input class="filter-input" type="date" id="fDesde" style="min-width:130px">
+    </div>
+    <div class="filter-group">
+      <div class="filter-label">Hasta</div>
+      <input class="filter-input" type="date" id="fHasta" style="min-width:130px">
+    </div>
+    <div class="filter-group" style="flex-direction:row;gap:6px;align-items:flex-end">
+      <button class="btn-filter" onclick="filtrar()"><i class="fas fa-filter"></i> Filtrar</button>
+      <button class="btn-clear" onclick="limpiar()"><i class="fas fa-times"></i></button>
+    </div>
+  </div>
+
+  <div class="table-card">
+    <div class="table-toolbar">
+      <span class="table-info">Mostrando <strong id="showing">1–10</strong> de <strong id="total">18</strong> registros</span>
+      <div class="table-opts">
+        <button class="tbl-opt-btn"><i class="fas fa-columns"></i> Columnas</button>
+        <button class="tbl-opt-btn" onclick="exportar()"><i class="fas fa-file-excel"></i> Excel</button>
+      </div>
+    </div>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead>
+          <tr>
+            <th class="sortable" onclick="sortBy('orden')">N° Orden</th>
+            <th class="sortable" onclick="sortBy('tipo')">Tipo Publicación</th>
+            <th>Dispositivo</th>
+            <th>Tipo Dispositivo</th>
+            <th class="sortable" onclick="sortBy('cliente')">Cliente</th>
+            <th class="sortable" onclick="sortBy('estado')">Estado</th>
+            <th class="sortable" onclick="sortBy('fecha')">Fecha Creación</th>
+            <th>Registrado Por</th>
+            <th>N° Comprobante</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+    <div id="emptyState" class="empty-state" style="display:none">
+      <div class="empty-icon"><i class="fas fa-inbox"></i></div>
+      <div class="empty-title">Sin resultados</div>
+      <div class="empty-sub">No se encontraron solicitudes con los filtros aplicados.</div>
+    </div>
+    <div class="pagination">
+      <span class="pag-info">Página <strong id="pagCurrent">1</strong> de <strong id="pagTotal">2</strong></span>
+      <div class="pag-pages" id="pagPages"></div>
+    </div>
+  </div>
+
+</div>
+
+<footer class="footer">
+  <span>© 2026 Editora Perú S.A. — Diario Oficial El Peruano</span>
+  <div class="footer-links"><a href="#">Soporte</a><a href="#">Políticas</a><span>v2.1.0</span></div>
+</footer>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-head">
+      <span class="modal-title" id="modalTitle">Detalle de Solicitud</span>
+      <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body"><div class="detail-grid" id="modalBody"></div></div>
+    <div class="modal-foot">
+      <button class="btn-modal-sec" onclick="closeModal()">Cerrar</button>
+      <button class="btn-modal-pri"><i class="fas fa-edit" style="margin-right:5px"></i>Editar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const DATA=[
+  {orden:'ORD-2026-001',tipo:'Dispositivos Legales',dispositivo:'Resolución Ministerial N° 0123-2026-PCM',tipoDisp:'Resolución Ministerial',cliente:'Ministerio de la Presidencia',estado:'Pendiente',fecha:'03/05/2026',registradoPor:'aanampa',comprobante:'—'},
+  {orden:'ORD-2026-002',tipo:'Avisos Judiciales',dispositivo:'Edicto judicial — Juzgado Civil Lima Norte',tipoDisp:'Edicto Judicial',cliente:'Juzgado Civil Lima Norte',estado:'En Revisión',fecha:'30/04/2026',registradoPor:'aanampa',comprobante:'FAC-001-00123'},
+  {orden:'ORD-2026-003',tipo:'Convocatorias',dispositivo:'Convocatoria a Junta General de Accionistas',tipoDisp:'Convocatoria',cliente:'Inversiones Pacífico S.A.C.',estado:'Aprobado',fecha:'25/04/2026',registradoPor:'jlopez',comprobante:'FAC-001-00118'},
+  {orden:'ORD-2026-004',tipo:'Pérdidas',dispositivo:'Aviso de pérdida de título profesional',tipoDisp:'Aviso de Pérdida',cliente:'Luis Enrique Torres Ramos',estado:'Aprobado',fecha:'21/04/2026',registradoPor:'aanampa',comprobante:'BOL-001-00456'},
+  {orden:'ORD-2026-005',tipo:'Dispositivos Legales',dispositivo:'Decreto Supremo N° 004-2026-EF',tipoDisp:'Decreto Supremo',cliente:'Ministerio de Economía y Finanzas',estado:'Enviado',fecha:'19/04/2026',registradoPor:'mgarcia',comprobante:'FAC-001-00115'},
+  {orden:'ORD-2026-006',tipo:'Avisos Judiciales',dispositivo:'Notificación de remate judicial — Exp. 1234-2025',tipoDisp:'Aviso de Remate',cliente:'Estudio Jurídico Arenas & Asociados',estado:'Rechazado',fecha:'18/04/2026',registradoPor:'aanampa',comprobante:'—'},
+  {orden:'ORD-2026-007',tipo:'Dispositivos Legales',dispositivo:'Resolución Directoral N° 0088-2026-MTC',tipoDisp:'Resolución Directoral',cliente:'Ministerio de Transportes',estado:'Aprobado',fecha:'15/04/2026',registradoPor:'jlopez',comprobante:'FAC-001-00109'},
+  {orden:'ORD-2026-008',tipo:'Fe de Erratas',dispositivo:'Fe de Errata — Ordenanza N° 2456 Municipalidad Lima',tipoDisp:'Fe de Errata',cliente:'Municipalidad de Lima',estado:'Aprobado',fecha:'12/04/2026',registradoPor:'mgarcia',comprobante:'FAC-001-00104'},
+  {orden:'ORD-2026-009',tipo:'Convocatorias',dispositivo:'Convocatoria Proceso CAS N° 003-2026-MINAM',tipoDisp:'Convocatoria CAS',cliente:'Ministerio del Ambiente',estado:'Enviado',fecha:'10/04/2026',registradoPor:'aanampa',comprobante:'FAC-001-00099'},
+  {orden:'ORD-2026-010',tipo:'Dispositivos Legales',dispositivo:'Ordenanza Regional N° 012-2026-GRL',tipoDisp:'Ordenanza Regional',cliente:'Gobierno Regional La Libertad',estado:'En Revisión',fecha:'08/04/2026',registradoPor:'rperez',comprobante:'FAC-001-00095'},
+  {orden:'ORD-2026-011',tipo:'Pérdidas',dispositivo:'Pérdida de DNI y documentos personales',tipoDisp:'Aviso de Pérdida',cliente:'María Fernanda Quispe',estado:'Aprobado',fecha:'05/04/2026',registradoPor:'jlopez',comprobante:'BOL-001-00411'},
+  {orden:'ORD-2026-012',tipo:'Avisos Judiciales',dispositivo:'Notificación de nulidad de acto jurídico',tipoDisp:'Edicto Judicial',cliente:'Consultores Legales Del Pino S.A.C.',estado:'Pendiente',fecha:'03/04/2026',registradoPor:'aanampa',comprobante:'—'},
+  {orden:'ORD-2026-013',tipo:'Dispositivos Legales',dispositivo:'Resolución Suprema N° 007-2026-MININTER',tipoDisp:'Resolución Suprema',cliente:'Ministerio del Interior',estado:'Aprobado',fecha:'01/04/2026',registradoPor:'mgarcia',comprobante:'FAC-001-00088'},
+  {orden:'ORD-2026-014',tipo:'Convocatorias',dispositivo:'Licitación Pública N° LP-0012-2026-MINSA',tipoDisp:'Licitación Pública',cliente:'Ministerio de Salud',estado:'Enviado',fecha:'29/03/2026',registradoPor:'rperez',comprobante:'FAC-001-00082'},
+  {orden:'ORD-2026-015',tipo:'Dispositivos Legales',dispositivo:'Decreto de Urgencia N° 003-2026',tipoDisp:'Decreto de Urgencia',cliente:'Poder Ejecutivo',estado:'Aprobado',fecha:'26/03/2026',registradoPor:'aanampa',comprobante:'FAC-001-00078'},
+  {orden:'ORD-2026-016',tipo:'Fe de Erratas',dispositivo:'Corrección Resolución N° 021-2026-SBS',tipoDisp:'Fe de Errata',cliente:'Superintendencia de Banca y Seguros',estado:'Anulado',fecha:'22/03/2026',registradoPor:'jlopez',comprobante:'FAC-001-00071'},
+  {orden:'ORD-2026-017',tipo:'Pérdidas',dispositivo:'Pérdida de libreta de actas notariales',tipoDisp:'Aviso de Pérdida',cliente:'Notaría Guillén Flores',estado:'Aprobado',fecha:'20/03/2026',registradoPor:'mgarcia',comprobante:'BOL-001-00388'},
+  {orden:'ORD-2026-018',tipo:'Avisos Judiciales',dispositivo:'Convocatoria a acreedores — Concurso preventivo',tipoDisp:'Aviso Concursal',cliente:'INDECOPI',estado:'En Revisión',fecha:'18/03/2026',registradoPor:'rperez',comprobante:'FAC-001-00065'},
+];
+const PAGE_SIZE=10;
+let currentPage=1,filteredData=[...DATA],sortCol='',sortDir=1;
+
+function badgeClass(e){return({'Pendiente':'pendiente','En Revisión':'revision','Aprobado':'aprobado','Rechazado':'rechazado','Enviado':'enviado','Anulado':'anulado'})[e]||'pendiente'}
+
+function renderTable(){
+  const start=(currentPage-1)*PAGE_SIZE,slice=filteredData.slice(start,start+PAGE_SIZE),tbody=document.getElementById('tableBody');
+  if(!filteredData.length){tbody.innerHTML='';document.getElementById('emptyState').style.display='';document.querySelector('.table-toolbar').style.display='none';document.querySelector('.pagination').style.display='none';return}
+  document.getElementById('emptyState').style.display='none';document.querySelector('.table-toolbar').style.display='';document.querySelector('.pagination').style.display='';
+  document.getElementById('showing').textContent=(start+1)+'–'+Math.min(start+PAGE_SIZE,filteredData.length);
+  document.getElementById('total').textContent=filteredData.length;
+  tbody.innerHTML=slice.map((r,i)=>`<tr style="cursor:pointer" onclick="verDetalle(${start+i})">
+    <td class="td-exp">${r.orden}</td>
+    <td>${r.tipo}</td>
+    <td class="td-wrap">${r.dispositivo}</td>
+    <td>${r.tipoDisp}</td>
+    <td><strong style="color:var(--gray-900)">${r.cliente}</strong></td>
+    <td><span class="badge ${badgeClass(r.estado)}">${r.estado}</span></td>
+    <td>${r.fecha}</td>
+    <td>${r.registradoPor}</td>
+    <td>${r.comprobante}</td>
+    <td><div class="row-actions">
+      <button class="ra-btn view" onclick="event.stopPropagation();verDetalle(${start+i})" title="Ver"><i class="fas fa-eye"></i></button>
+      <button class="ra-btn edit" onclick="event.stopPropagation()" title="Editar"><i class="fas fa-edit"></i></button>
+      <button class="ra-btn del" onclick="event.stopPropagation()" title="Anular"><i class="fas fa-ban"></i></button>
+    </div></td>
+  </tr>`).join('');
+  renderPagination();
+}
+
+function renderPagination(){
+  const total=Math.ceil(filteredData.length/PAGE_SIZE);
+  document.getElementById('pagCurrent').textContent=currentPage;
+  document.getElementById('pagTotal').textContent=total;
+  let html=`<button class="pag-btn" onclick="goPage(${currentPage-1})" ${currentPage===1?'disabled':''}><i class="fas fa-chevron-left" style="font-size:.65rem"></i></button>`;
+  for(let i=1;i<=total;i++){if(total>7&&i>2&&i<total-1&&Math.abs(i-currentPage)>1){if(i===3||i===total-2)html+=`<span class="pag-dots">…</span>`;continue}html+=`<button class="pag-btn ${i===currentPage?'active':''}" onclick="goPage(${i})">${i}</button>`;}
+  html+=`<button class="pag-btn" onclick="goPage(${currentPage+1})" ${currentPage===total?'disabled':''}><i class="fas fa-chevron-right" style="font-size:.65rem"></i></button>`;
+  document.getElementById('pagPages').innerHTML=html;
+}
+
+function goPage(n){const t=Math.ceil(filteredData.length/PAGE_SIZE);if(n<1||n>t)return;currentPage=n;renderTable()}
+
+function filtrar(){
+  const q=document.getElementById('fSearch').value.toLowerCase(),tipo=document.getElementById('fTipo').value,estado=document.getElementById('fEstado').value,desde=document.getElementById('fDesde').value,hasta=document.getElementById('fHasta').value;
+  filteredData=DATA.filter(r=>{
+    if(q&&!`${r.orden} ${r.cliente} ${r.dispositivo} ${r.tipoDisp} ${r.registradoPor} ${r.comprobante}`.toLowerCase().includes(q))return false;
+    if(tipo&&r.tipo!==tipo)return false;
+    if(estado&&r.estado!==estado)return false;
+    if(desde||hasta){const[d,m,y]=r.fecha.split('/'),fd=new Date(`${y}-${m}-${d}`);if(desde&&fd<new Date(desde))return false;if(hasta&&fd>new Date(hasta))return false;}
+    return true;
+  });
+  currentPage=1;renderTable();
+}
+
+function limpiar(){['fSearch','fTipo','fEstado','fDesde','fHasta'].forEach(id=>document.getElementById(id).value='');filteredData=[...DATA];currentPage=1;renderTable();}
+
+function sortBy(col){
+  if(sortCol===col)sortDir*=-1;else{sortCol=col;sortDir=1;}
+  filteredData.sort((a,b)=>{
+    if(col==='fecha'){const t=s=>{const[d,m,y]=s.split('/');return new Date(`${y}-${m}-${d}`)};return(t(a.fecha)-t(b.fecha))*sortDir;}
+    return(a[col]||'').localeCompare(b[col]||'')*sortDir;
+  });renderTable();
+}
+
+function verDetalle(idx){
+  window.location.href = 'detalle_solicitud.html';
+}
+
+function closeModal(e){if(!e||e.target===document.getElementById('modalOverlay'))document.getElementById('modalOverlay').classList.remove('open');}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+function exportar(){alert('Exportación en desarrollo')}
+function toggleMenu(){document.getElementById('mobileMenu').classList.toggle('open')}
+document.addEventListener('click',e=>{if(!e.target.closest('.navbar')&&!e.target.closest('.mobile-menu'))document.getElementById('mobileMenu').classList.remove('open')});
+renderTable();
+</script>
+</body>
+</html>

@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Realizar Pago — Diario Oficial El Peruano</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root{
+  --blue-700:#1a4090;--blue-600:#1d4ed8;--blue-500:#2563eb;--blue-100:#dbeafe;--blue-50:#eff6ff;
+  --indigo-700:#3730a3;--indigo-500:#6366f1;--indigo-100:#e0e7ff;--indigo-50:#eef2ff;
+  --green-700:#0d6b40;--green-500:#16a34a;--green-100:#dcfce7;--green-50:#f0fdf4;
+  --amber-700:#b45309;--amber-600:#d97706;--amber-100:#fef3c7;--amber-50:#fffbeb;
+  --red-700:#9f1239;--red-600:#c8102e;--red-100:#fecdd3;--red-50:#fff1f2;
+  --gray-900:#0f172a;--gray-700:#334155;--gray-600:#475569;--gray-500:#64748b;
+  --gray-400:#94a3b8;--gray-300:#cbd5e1;--gray-200:#e2e8f0;--gray-100:#f1f5f9;--gray-50:#f8fafc;
+  --radius-sm:6px;--radius:10px;--radius-lg:16px;
+  --shadow-sm:0 1px 3px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.04);
+  --shadow:0 4px 16px rgba(0,0,0,.08),0 1px 4px rgba(0,0,0,.04);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:15px;scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--gray-100);color:var(--gray-900);min-height:100vh}
+
+/* ── NAVBAR ── */
+.navbar{position:fixed;top:0;left:0;right:0;height:56px;background:#fff;border-bottom:1px solid var(--gray-200);display:flex;align-items:center;z-index:200;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.nav-brand{display:flex;align-items:center;padding:0 20px;height:100%;background:#1b2540;flex-shrink:0;text-decoration:none}
+.nav-brand img{height:26px;width:auto}
+.nav-links{display:flex;align-items:stretch;flex:1;height:100%;padding:0 8px;overflow-x:auto;overflow-y:hidden}
+.nav-link{display:flex;align-items:center;gap:6px;padding:0 14px;font-size:.82rem;font-weight:600;color:var(--gray-600);text-decoration:none;border-bottom:3px solid transparent;white-space:nowrap;transition:all .18s;flex-shrink:0}
+.nav-link:hover{color:var(--gray-900);background:var(--gray-50)}
+.nav-link.active{color:var(--red-600);border-bottom-color:var(--red-600)}
+.nav-link.new{color:var(--red-600);font-weight:700}
+.nav-link.new:hover{background:#fff5f5}
+.nav-right{display:flex;align-items:center;gap:8px;padding:0 16px;flex-shrink:0}
+.nav-user{display:flex;align-items:center;gap:8px;padding:4px 10px;border-radius:8px;cursor:pointer;background:none;border:none;font-family:inherit;transition:background .15s}
+.nav-user:hover{background:var(--gray-100)}
+.nav-avatar{width:30px;height:30px;border-radius:50%;background:#1b2540;display:flex;align-items:center;justify-content:center;color:#fff;font-size:.72rem;font-weight:700;flex-shrink:0}
+.nav-uname{font-size:.82rem;font-weight:600;color:var(--gray-700)}
+.nav-div{width:1px;height:22px;background:var(--gray-200)}
+.nav-logout{display:flex;align-items:center;gap:6px;padding:6px 12px;border-radius:8px;border:none;background:none;font-family:inherit;font-size:.82rem;font-weight:600;color:var(--gray-600);cursor:pointer;transition:all .18s}
+.nav-logout:hover{background:#fff1f2;color:var(--red-600)}
+.nav-hamburger{display:none;align-items:center;justify-content:center;width:36px;height:36px;border-radius:8px;border:none;background:none;cursor:pointer;color:var(--gray-600);font-size:1rem;margin-right:8px}
+.mobile-menu{display:none;position:fixed;top:56px;left:0;right:0;background:#fff;border-bottom:1px solid var(--gray-200);box-shadow:0 4px 12px rgba(0,0,0,.08);z-index:199;flex-direction:column;padding:8px 0}
+.mobile-menu.open{display:flex}
+.mobile-link{display:flex;align-items:center;gap:8px;padding:11px 20px;font-size:.88rem;font-weight:600;color:var(--gray-700);text-decoration:none;transition:background .15s}
+.mobile-link:hover{background:var(--gray-50)}
+.mobile-link.active{color:var(--red-600)}
+.mobile-sep{height:1px;background:var(--gray-200);margin:4px 0}
+@media(max-width:768px){.nav-links{display:none}.nav-hamburger{display:flex}.nav-uname{display:none}}
+
+/* ── LAYOUT ── */
+.page{margin-top:56px;min-height:calc(100vh - 56px)}
+.content{max-width:900px;margin:0 auto;padding:28px 20px 60px;display:grid;grid-template-columns:1fr 340px;gap:20px;align-items:start}
+@media(max-width:760px){.content{grid-template-columns:1fr}}
+
+/* ── BREADCRUMB ── */
+.breadcrumb{display:flex;align-items:center;gap:5px;font-size:.75rem;color:var(--gray-400);margin-bottom:16px}
+.breadcrumb a{color:var(--gray-400);text-decoration:none}
+.breadcrumb a:hover{color:var(--gray-700)}
+.breadcrumb i{font-size:.6rem}
+.col-left h2{font-size:1.2rem;font-weight:800;color:var(--gray-900);margin-bottom:20px}
+
+/* ── CARD ── */
+.card{background:#fff;border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);border:1px solid var(--gray-200);overflow:hidden;margin-bottom:20px}
+.card:last-child{margin-bottom:0}
+.card-hd{display:flex;align-items:center;gap:12px;padding:14px 20px;background:#1b2540;color:#fff}
+.card-hd-icon{width:32px;height:32px;border-radius:var(--radius-sm);background:rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;font-size:.85rem;flex-shrink:0}
+.card-hd h3{font-size:.92rem;font-weight:700}
+.card-body{padding:20px}
+
+/* ── MÉTODO DE PAGO ── */
+.metodos{display:flex;flex-direction:column;gap:10px;margin-bottom:20px}
+.metodo-card{border:2px solid var(--gray-200);border-radius:var(--radius);padding:14px 16px;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:14px}
+.metodo-card:hover{border-color:var(--blue-300);background:var(--blue-50)}
+.metodo-card.selected{border-color:var(--blue-500);background:var(--blue-50)}
+.metodo-radio{width:18px;height:18px;border-radius:50%;border:2px solid var(--gray-300);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .2s}
+.metodo-card.selected .metodo-radio{border-color:var(--blue-500);background:var(--blue-500)}
+.metodo-card.selected .metodo-radio::after{content:'';width:6px;height:6px;border-radius:50%;background:#fff}
+.metodo-icon{width:40px;height:28px;border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;background:var(--gray-100)}
+.metodo-icon.card-ico{background:#eff6ff;color:#1a56db}
+.metodo-icon.deposit-ico{background:var(--green-50);color:var(--green-700)}
+.metodo-info strong{display:block;font-size:.88rem;font-weight:700;color:var(--gray-900)}
+.metodo-info small{font-size:.75rem;color:var(--gray-500)}
+
+/* ── FORMULARIO ── */
+.form-panel{display:none}
+.form-panel.active{display:block}
+.fg{margin-bottom:14px}
+.fg:last-child{margin-bottom:0}
+label{display:block;font-size:.78rem;font-weight:600;color:var(--gray-700);margin-bottom:5px}
+label .req{color:var(--red-600);margin-left:2px}
+input[type=text],input[type=email],input[type=tel],input[type=date],select,textarea{width:100%;padding:9px 12px;border:1.5px solid var(--gray-300);border-radius:var(--radius-sm);font-family:inherit;font-size:.88rem;color:var(--gray-900);background:#fff;transition:border-color .2s;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--blue-500);box-shadow:0 0 0 3px var(--blue-100)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-row.trio{grid-template-columns:1fr 1fr 1fr}
+
+/* ── TARJETA VISUAL ── */
+.card-visual{background:linear-gradient(135deg,#1b2540,#2d3f6b);border-radius:12px;padding:20px;color:#fff;margin-bottom:18px;position:relative;overflow:hidden;min-height:120px}
+.card-visual::before{content:'';position:absolute;top:-30px;right:-30px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.06)}
+.card-visual::after{content:'';position:absolute;bottom:-40px;left:20px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.04)}
+.cv-chip{width:36px;height:26px;background:linear-gradient(135deg,#fbbf24,#f59e0b);border-radius:4px;margin-bottom:14px}
+.cv-number{font-size:1.1rem;font-weight:700;letter-spacing:3px;font-family:'Courier New',monospace;margin-bottom:12px;opacity:.9}
+.cv-row{display:flex;justify-content:space-between;align-items:flex-end}
+.cv-lbl{font-size:.62rem;text-transform:uppercase;letter-spacing:.8px;opacity:.6;margin-bottom:2px}
+.cv-val{font-size:.82rem;font-weight:700;letter-spacing:.5px}
+.cv-brand{position:absolute;bottom:16px;right:18px;font-size:1.4rem;opacity:.4}
+
+/* ── INPUT TARJETA ── */
+.input-card-wrap{position:relative}
+.input-card-wrap input{padding-right:44px}
+.input-card-ico{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--gray-400);font-size:.95rem}
+
+/* ── CUENTAS BANCARIAS ── */
+.bank-info{background:var(--blue-50);border:1px solid var(--blue-100);border-radius:var(--radius);padding:14px 16px;margin-bottom:18px}
+.bank-info-hd{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--blue-700);margin-bottom:10px}
+.bank-item{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--blue-100)}
+.bank-item:last-child{border-bottom:none;padding-bottom:0}
+.bank-logo{width:36px;height:36px;border-radius:var(--radius-sm);background:#fff;border:1px solid var(--blue-100);display:flex;align-items:center;justify-content:center;font-size:.65rem;font-weight:800;color:var(--blue-700);flex-shrink:0;text-align:center;line-height:1.2}
+.bank-detail{flex:1}
+.bank-detail strong{display:block;font-size:.82rem;font-weight:700;color:var(--gray-900)}
+.bank-detail span{font-size:.75rem;color:var(--gray-500)}
+.bank-copy{display:flex;align-items:center;gap:5px;font-size:.75rem;font-weight:600;color:var(--blue-600);cursor:pointer;padding:4px 8px;border-radius:var(--radius-sm);transition:background .15s;flex-shrink:0}
+.bank-copy:hover{background:var(--blue-100)}
+
+/* ── UPLOAD VOUCHER ── */
+.uz{border:2px dashed var(--gray-300);border-radius:var(--radius);padding:20px;text-align:center;cursor:pointer;transition:all .2s;position:relative;margin-bottom:14px}
+.uz:hover,.uz.drag{border-color:var(--blue-400);background:var(--blue-50)}
+.uz input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer}
+.uz-icon{font-size:1.5rem;color:var(--gray-300);margin-bottom:8px}
+.uz-label{font-size:.85rem;font-weight:600;color:var(--gray-600)}
+.uz-hint{font-size:.75rem;color:var(--gray-400);margin-top:4px}
+.uz.has-file{border-color:var(--green-500);background:var(--green-50)}
+.uz.has-file .uz-icon{color:var(--green-500)}
+.uz.has-file .uz-label{color:var(--green-700)}
+
+/* ── RESUMEN ORDEN ── */
+.summary-card{background:#fff;border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);border:1px solid var(--gray-200);overflow:hidden;position:sticky;top:76px}
+.summary-hd{padding:14px 18px;background:#1b2540;color:#fff;font-size:.9rem;font-weight:700;display:flex;align-items:center;gap:8px}
+.summary-body{padding:16px 18px}
+.sum-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--gray-100);font-size:.83rem}
+.sum-row:last-child{border-bottom:none}
+.sum-lbl{color:var(--gray-500);font-weight:500}
+.sum-val{font-weight:700;color:var(--gray-900)}
+.sum-total-row{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;background:var(--gray-50);border-top:2px solid var(--gray-200)}
+.sum-total-lbl{font-size:.88rem;font-weight:700;color:var(--gray-700)}
+.sum-total-val{font-size:1.25rem;font-weight:800;color:var(--gray-900)}
+.seg-badge{display:flex;align-items:center;gap:6px;font-size:.72rem;color:var(--gray-400);padding:10px 18px;border-top:1px solid var(--gray-100)}
+
+/* ── BOTÓN ── */
+.btn{display:inline-flex;align-items:center;gap:7px;padding:10px 18px;border-radius:var(--radius-sm);font-family:inherit;font-size:.88rem;font-weight:700;cursor:pointer;border:none;transition:all .18s;text-decoration:none;width:100%;justify-content:center}
+.btn-pay{background:var(--red-600);color:#fff;font-size:.95rem;padding:13px}
+.btn-pay:hover{background:#a30d26;box-shadow:0 6px 16px rgba(200,16,46,.3)}
+.btn-pay:disabled{background:var(--gray-300);cursor:not-allowed;box-shadow:none}
+.btn-outline{background:#fff;border:1.5px solid var(--gray-300);color:var(--gray-700);width:auto;justify-content:flex-start}
+.btn-outline:hover{background:var(--gray-50)}
+
+/* ── MODAL ÉXITO ── */
+.modal-overlay{position:fixed;inset:0;background:rgba(15,23,42,.5);display:flex;align-items:center;justify-content:center;z-index:999;opacity:0;pointer-events:none;transition:opacity .2s}
+.modal-overlay.open{opacity:1;pointer-events:all}
+.modal-box{background:#fff;border-radius:var(--radius-lg);width:100%;max-width:400px;padding:36px 28px;text-align:center;box-shadow:0 24px 64px rgba(0,0,0,.18);transform:translateY(16px);transition:transform .25s}
+.modal-overlay.open .modal-box{transform:translateY(0)}
+.modal-check{width:64px;height:64px;border-radius:50%;background:var(--green-100);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:1.6rem;color:var(--green-700)}
+.modal-title{font-size:1.15rem;font-weight:800;color:var(--gray-900);margin-bottom:6px}
+.modal-sub{font-size:.85rem;color:var(--gray-500);line-height:1.5;margin-bottom:22px}
+.modal-order{font-family:'Courier New',monospace;font-size:1rem;font-weight:700;color:var(--gray-900);background:var(--gray-100);border-radius:var(--radius-sm);padding:8px 16px;display:inline-block;margin-bottom:22px;letter-spacing:1px}
+
+@media(max-width:600px){.form-row,.form-row.trio{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<!-- ── NAVBAR ── -->
+<nav class="navbar">
+  <a class="nav-brand" href="dashboard.html">
+    <img src="images/elperuano_logo.png" alt="El Peruano">
+  </a>
+  <div class="nav-links">
+    <a class="nav-link new" href="tipo_publicacion.html"><i class="fas fa-plus-circle"></i> Nueva Solicitud</a>
+    <a class="nav-link active" href="solicitudes.html">Mis Solicitudes</a>
+    <a class="nav-link" href="#">Administración Usuarios</a>
+    <a class="nav-link" href="#">Mis Datos</a>
+    <a class="nav-link" href="#">Manuales</a>
+  </div>
+  <div class="nav-right">
+    <button class="nav-user">
+      <div class="nav-avatar">AA</div>
+      <span class="nav-uname">aanampa</span>
+      <i class="fas fa-chevron-down" style="font-size:.65rem;color:var(--gray-400)"></i>
+    </button>
+    <div class="nav-div"></div>
+    <button class="nav-logout" onclick="window.location='login.html'">
+      <i class="fas fa-sign-out-alt"></i> Salir
+    </button>
+  </div>
+  <button class="nav-hamburger" id="hamburger" onclick="toggleMenu()">
+    <i class="fas fa-bars"></i>
+  </button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a class="mobile-link new" href="tipo_publicacion.html"><i class="fas fa-plus-circle"></i> Nueva Solicitud</a>
+  <a class="mobile-link active" href="solicitudes.html">Mis Solicitudes</a>
+  <a class="mobile-link" href="#">Administración Usuarios</a>
+  <a class="mobile-link" href="#">Mis Datos</a>
+  <a class="mobile-link" href="#">Manuales</a>
+  <div class="mobile-sep"></div>
+  <a class="mobile-link" href="login.html"><i class="fas fa-sign-out-alt"></i> Salir</a>
+</div>
+
+<!-- ── CONTENIDO ── -->
+<div class="page">
+  <div class="content">
+
+    <!-- ══════════════════════════
+         COLUMNA IZQUIERDA
+    ══════════════════════════ -->
+    <div class="col-left">
+
+      <div class="breadcrumb">
+        <a href="dashboard.html">Inicio</a>
+        <i class="fas fa-chevron-right"></i>
+        <a href="solicitudes.html">Mis Solicitudes</a>
+        <i class="fas fa-chevron-right"></i>
+        <a href="detalle_solicitud.html">ORD-2025-004821</a>
+        <i class="fas fa-chevron-right"></i>
+        <span>Pago</span>
+      </div>
+      <h2>Realizar Pago</h2>
+
+      <!-- MÉTODO DE PAGO -->
+      <div class="card">
+        <div class="card-hd">
+          <div class="card-hd-icon"><i class="fas fa-credit-card"></i></div>
+          <h3>Método de Pago</h3>
+        </div>
+        <div class="card-body">
+
+          <div class="metodos">
+            <div class="metodo-card selected" id="m-tarjeta" onclick="selectMetodo('tarjeta')">
+              <div class="metodo-radio" id="r-tarjeta"></div>
+              <div class="metodo-icon card-ico"><i class="fas fa-credit-card"></i></div>
+              <div class="metodo-info">
+                <strong>Tarjeta de Crédito / Débito</strong>
+                <small>Visa, Mastercard, American Express</small>
+              </div>
+            </div>
+            <div class="metodo-card" id="m-deposito" onclick="selectMetodo('deposito')">
+              <div class="metodo-radio" id="r-deposito"></div>
+              <div class="metodo-icon deposit-ico"><i class="fas fa-university"></i></div>
+              <div class="metodo-info">
+                <strong>Depósito / Transferencia Bancaria</strong>
+                <small>CCI o cuenta bancaria + carga de voucher</small>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANEL TARJETA -->
+          <div class="form-panel active" id="panel-tarjeta">
+            <div class="card-visual" id="card-visual">
+              <div class="cv-chip"></div>
+              <div class="cv-number" id="cv-num">•••• •••• •••• ••••</div>
+              <div class="cv-row">
+                <div>
+                  <div class="cv-lbl">Titular</div>
+                  <div class="cv-val" id="cv-name">NOMBRE APELLIDO</div>
+                </div>
+                <div>
+                  <div class="cv-lbl">Vence</div>
+                  <div class="cv-val" id="cv-exp">MM/AA</div>
+                </div>
+              </div>
+              <i class="fas fa-cc-visa cv-brand"></i>
+            </div>
+
+            <div class="fg">
+              <label>Número de Tarjeta <span class="req">*</span></label>
+              <div class="input-card-wrap">
+                <input type="text" id="tc-num" placeholder="1234 5678 9012 3456" maxlength="19"
+                       oninput="fmtCard(this)" onkeyup="updateVisual()">
+                <i class="fas fa-lock input-card-ico" id="tc-brand-ico"></i>
+              </div>
+            </div>
+            <div class="fg">
+              <label>Nombre del Titular <span class="req">*</span></label>
+              <input type="text" id="tc-name" placeholder="Como aparece en la tarjeta"
+                     oninput="document.getElementById('cv-name').textContent=this.value.toUpperCase()||'NOMBRE APELLIDO'">
+            </div>
+            <div class="form-row trio">
+              <div class="fg">
+                <label>Mes <span class="req">*</span></label>
+                <select id="tc-mes" onchange="updateExp()">
+                  <option value="">MM</option>
+                  <option>01</option><option>02</option><option>03</option><option>04</option>
+                  <option>05</option><option>06</option><option>07</option><option>08</option>
+                  <option>09</option><option>10</option><option>11</option><option>12</option>
+                </select>
+              </div>
+              <div class="fg">
+                <label>Año <span class="req">*</span></label>
+                <select id="tc-ano" onchange="updateExp()">
+                  <option value="">AA</option>
+                  <option>25</option><option>26</option><option>27</option><option>28</option>
+                  <option>29</option><option>30</option>
+                </select>
+              </div>
+              <div class="fg">
+                <label>CVV <span class="req">*</span></label>
+                <input type="text" id="tc-cvv" placeholder="•••" maxlength="4"
+                       oninput="this.value=this.value.replace(/\D/g,'')">
+              </div>
+            </div>
+          </div>
+
+          <!-- PANEL DEPÓSITO -->
+          <div class="form-panel" id="panel-deposito">
+            <div class="bank-info">
+              <div class="bank-info-hd"><i class="fas fa-university" style="margin-right:5px"></i>Cuentas para depósito o transferencia</div>
+              <div class="bank-item">
+                <div class="bank-logo">BCP</div>
+                <div class="bank-detail">
+                  <strong>Banco de Crédito del Perú</strong>
+                  <span>Cta. Cte. Soles: 191-1234567-0-12 &nbsp;·&nbsp; CCI: 002-191-001234567012-14</span>
+                </div>
+                <span class="bank-copy" onclick="copiar('191-1234567-0-12')"><i class="fas fa-copy"></i> Copiar</span>
+              </div>
+              <div class="bank-item">
+                <div class="bank-logo" style="color:#f59e0b">IBK</div>
+                <div class="bank-detail">
+                  <strong>Interbank</strong>
+                  <span>Cta. Cte. Soles: 200-3001234567 &nbsp;·&nbsp; CCI: 003-200-003001234567-33</span>
+                </div>
+                <span class="bank-copy" onclick="copiar('200-3001234567')"><i class="fas fa-copy"></i> Copiar</span>
+              </div>
+              <div class="bank-item">
+                <div class="bank-logo" style="color:#f97316;font-size:.55rem">BBVA</div>
+                <div class="bank-detail">
+                  <strong>BBVA Perú</strong>
+                  <span>Cta. Cte. Soles: 0011-0275-01-00123456 &nbsp;·&nbsp; CCI: 011-275-000100123456-08</span>
+                </div>
+                <span class="bank-copy" onclick="copiar('0011-0275-01-00123456')"><i class="fas fa-copy"></i> Copiar</span>
+              </div>
+            </div>
+
+            <div class="fg">
+              <label>Voucher / Comprobante de Depósito <span class="req">*</span></label>
+              <div class="uz" id="uz-voucher">
+                <input type="file" accept=".pdf,.jpg,.jpeg,.png" onchange="onVoucher(this)">
+                <div class="uz-icon"><i class="fas fa-file-image"></i></div>
+                <div class="uz-label">Adjuntar voucher de pago</div>
+                <div class="uz-hint">PDF, JPG, PNG · máx. 5 MB</div>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="fg">
+                <label>Banco <span class="req">*</span></label>
+                <select id="dep-banco">
+                  <option value="">— Seleccione banco —</option>
+                  <option>Banco de Crédito del Perú</option>
+                  <option>Interbank</option>
+                  <option>BBVA Perú</option>
+                  <option>Scotiabank Perú</option>
+                  <option>Banco de la Nación</option>
+                  <option>Otro</option>
+                </select>
+              </div>
+              <div class="fg">
+                <label>Número de Operación <span class="req">*</span></label>
+                <input type="text" id="dep-nro" placeholder="Ej. 1234567890">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="fg">
+                <label>Fecha del Depósito <span class="req">*</span></label>
+                <input type="date" id="dep-fecha">
+              </div>
+              <div class="fg">
+                <label>Monto Depositado (S/) <span class="req">*</span></label>
+                <input type="text" id="dep-monto" placeholder="1240.00"
+                       oninput="this.value=this.value.replace(/[^0-9.]/g,'')">
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <button class="btn btn-pay" onclick="procesarPago()" id="btn-pagar">
+        <i class="fas fa-lock"></i> Pagar S/ 1,240.00
+      </button>
+
+    </div>
+
+    <!-- ══════════════════════════
+         COLUMNA DERECHA — RESUMEN
+    ══════════════════════════ -->
+    <div class="summary-card">
+      <div class="summary-hd">
+        <i class="fas fa-receipt"></i> Resumen de la Orden
+      </div>
+      <div class="summary-body">
+        <div class="sum-row">
+          <span class="sum-lbl">N° de Orden</span>
+          <span class="sum-val" style="font-family:'Courier New',monospace;font-size:.8rem">ORD-2025-004821</span>
+        </div>
+        <div class="sum-row">
+          <span class="sum-lbl">Tipo publicación</span>
+          <span class="sum-val">Norma Legal</span>
+        </div>
+        <div class="sum-row">
+          <span class="sum-lbl">Avisos</span>
+          <span class="sum-val">2</span>
+        </div>
+        <div class="sum-row">
+          <span class="sum-lbl">Comprobante</span>
+          <span class="sum-val">Factura</span>
+        </div>
+        <div class="sum-row">
+          <span class="sum-lbl">Subtotal</span>
+          <span class="sum-val">S/ 1,050.00</span>
+        </div>
+        <div class="sum-row">
+          <span class="sum-lbl">IGV (18%)</span>
+          <span class="sum-val">S/ 190.00</span>
+        </div>
+      </div>
+      <div class="sum-total-row">
+        <span class="sum-total-lbl">Total a pagar</span>
+        <span class="sum-total-val">S/ 1,240.00</span>
+      </div>
+      <div class="seg-badge">
+        <i class="fas fa-shield-alt" style="color:var(--green-500)"></i>
+        Pago seguro · Conexión cifrada SSL
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- MODAL ÉXITO -->
+<div class="modal-overlay" id="modal-ok">
+  <div class="modal-box">
+    <div class="modal-check"><i class="fas fa-check"></i></div>
+    <div class="modal-title">¡Pago registrado!</div>
+    <div class="modal-sub">Tu pago ha sido recibido y está siendo verificado. Te notificaremos por correo cuando sea confirmado.</div>
+    <div class="modal-order">ORD-2025-004821</div>
+    <a href="detalle_solicitud.html" class="btn btn-pay" style="font-size:.88rem;padding:11px">
+      <i class="fas fa-arrow-left"></i> Volver al detalle
+    </a>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast" style="position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:#1b2540;color:#fff;padding:10px 20px;border-radius:99px;font-size:.82rem;font-weight:600;opacity:0;transition:all .3s;z-index:9999;pointer-events:none;white-space:nowrap"></div>
+
+<script>
+/* ── NAVBAR ── */
+function toggleMenu() {
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+document.addEventListener('click', e => {
+  const m = document.getElementById('mobileMenu'), h = document.getElementById('hamburger');
+  if (m.classList.contains('open') && !m.contains(e.target) && !h.contains(e.target))
+    m.classList.remove('open');
+});
+
+/* ── MÉTODO ── */
+function selectMetodo(tipo) {
+  ['tarjeta','deposito'].forEach(t => {
+    document.getElementById('m-'+t).classList.toggle('selected', t===tipo);
+    document.getElementById('panel-'+t).classList.toggle('active', t===tipo);
+  });
+}
+
+/* ── TARJETA ── */
+function fmtCard(inp) {
+  let v = inp.value.replace(/\D/g,'').substring(0,16);
+  inp.value = v.replace(/(.{4})/g,'$1 ').trim();
+}
+function updateVisual() {
+  const num = document.getElementById('tc-num').value||'•••• •••• •••• ••••';
+  document.getElementById('cv-num').textContent = num.padEnd(19,'•').substring(0,19);
+}
+function updateExp() {
+  const m = document.getElementById('tc-mes').value;
+  const a = document.getElementById('tc-ano').value;
+  document.getElementById('cv-exp').textContent = (m&&a) ? m+'/'+a : 'MM/AA';
+}
+
+/* ── VOUCHER ── */
+function onVoucher(inp) {
+  const uz = document.getElementById('uz-voucher');
+  if (inp.files.length) {
+    uz.classList.add('has-file');
+    uz.querySelector('.uz-label').textContent = inp.files[0].name;
+    uz.querySelector('.uz-hint').textContent = (inp.files[0].size/1024).toFixed(0)+' KB';
+  }
+}
+
+/* ── COPIAR ── */
+function copiar(txt) {
+  navigator.clipboard?.writeText(txt).catch(()=>{});
+  showToast('Número copiado: '+txt);
+}
+
+/* ── TOAST ── */
+let toastTimer;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.style.opacity = '1';
+  t.style.transform = 'translateX(-50%) translateY(0)';
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    t.style.opacity = '0';
+    t.style.transform = 'translateX(-50%) translateY(20px)';
+  }, 2500);
+}
+
+/* ── PAGAR ── */
+function procesarPago() {
+  const btn = document.getElementById('btn-pagar');
+  btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Procesando…';
+  btn.disabled = true;
+  setTimeout(() => {
+    document.getElementById('modal-ok').classList.add('open');
+  }, 1800);
+}
+</script>
+</body>
+</html>

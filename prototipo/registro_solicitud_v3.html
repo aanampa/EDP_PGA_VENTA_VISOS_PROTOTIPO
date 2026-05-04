@@ -1,0 +1,1361 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solicitud de Publicación — Diario Oficial El Peruano</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+/* ────────────────────────────────────────
+   TOKENS
+──────────────────────────────────────── */
+:root {
+  --blue-900: #0f2a5e;
+  --blue-700: #1a4090;
+  --blue-500: #2563eb;
+  --blue-100: #dbeafe;
+  --blue-50:  #eff6ff;
+
+  --red-600:  #c8102e;
+  --red-50:   #fff1f2;
+
+  --green-700: #0d6b40;
+  --green-500: #16a34a;
+  --green-100: #dcfce7;
+  --green-50:  #f0fdf4;
+
+  --gray-900: #0f172a;
+  --gray-700: #334155;
+  --gray-500: #64748b;
+  --gray-300: #cbd5e1;
+  --gray-200: #e2e8f0;
+  --gray-100: #f1f5f9;
+  --gray-50:  #f8fafc;
+
+  --radius-sm: 6px;
+  --radius:    10px;
+  --radius-lg: 16px;
+
+  --shadow-sm: 0 1px 3px rgba(0,0,0,.06), 0 1px 2px rgba(0,0,0,.04);
+  --shadow:    0 4px 16px rgba(0,0,0,.08), 0 1px 4px rgba(0,0,0,.04);
+  --shadow-lg: 0 12px 32px rgba(0,0,0,.10), 0 2px 8px rgba(0,0,0,.06);
+}
+
+/* ────────────────────────────────────────
+   RESET / BASE
+──────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--gray-900);
+  background: #eef1f6;
+  min-height: 100vh;
+}
+
+a { color: var(--blue-500); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ────────────────────────────────────────
+   HEADER
+──────────────────────────────────────── */
+.site-header {
+  background: var(--blue-900);
+  padding: 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 8px rgba(0,0,0,.25);
+}
+.header-inner {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0 24px;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.header-logo {
+  width: 38px; height: 38px;
+  background: var(--red-600);
+  border-radius: var(--radius-sm);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 800; color: #fff; font-size: 14px;
+  letter-spacing: -.5px;
+  flex-shrink: 0;
+}
+.header-title  { color: #fff; font-weight: 700; font-size: 15px; }
+.header-sub    { color: rgba(255,255,255,.55); font-size: 11px; margin-top: 1px; }
+.header-badge  {
+  background: rgba(255,255,255,.12);
+  color: rgba(255,255,255,.8);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 20px;
+  border: 1px solid rgba(255,255,255,.15);
+}
+
+/* ────────────────────────────────────────
+   PAGE WRAPPER
+──────────────────────────────────────── */
+.page-wrapper {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 28px 24px 60px;
+}
+
+/* ────────────────────────────────────────
+   PAGE TITLE
+──────────────────────────────────────── */
+.page-title   { font-size: 20px; font-weight: 800; color: var(--gray-900); }
+.page-subtitle { font-size: 13px; color: var(--gray-500); margin-top: 4px; }
+
+/* ────────────────────────────────────────
+   WIZARD STEPPER
+──────────────────────────────────────── */
+.stepper {
+  display: flex;
+  align-items: center;
+  margin: 24px 0 4px;
+}
+.step-node {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.step-bubble {
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  font-size: 13px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  background: #fff;
+  border: 2px solid var(--gray-300);
+  color: var(--gray-500);
+  transition: all .35s ease;
+  flex-shrink: 0;
+}
+.step-info { line-height: 1.3; }
+.step-sup  { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .6px; color: var(--gray-500); }
+.step-name { font-size: 12px; font-weight: 700; color: var(--gray-500); }
+.step-connector {
+  flex: 1;
+  height: 2px;
+  background: var(--gray-200);
+  margin: 0 12px;
+  border-radius: 2px;
+  overflow: hidden;
+  position: relative;
+}
+.step-connector-fill {
+  height: 100%;
+  background: var(--blue-500);
+  width: 0%;
+  transition: width .5s ease;
+  border-radius: 2px;
+}
+/* States */
+.step-node.is-active .step-bubble  { background: var(--blue-700); border-color: var(--blue-700); color: #fff; box-shadow: 0 0 0 4px rgba(37,99,235,.15); }
+.step-node.is-active .step-sup,
+.step-node.is-active .step-name    { color: var(--blue-700); }
+.step-node.is-done .step-bubble    { background: var(--green-500); border-color: var(--green-500); color: #fff; }
+.step-node.is-done .step-sup,
+.step-node.is-done .step-name      { color: var(--green-700); }
+
+/* Progress micro-bar */
+.stepper-progress {
+  height: 3px;
+  background: var(--gray-200);
+  border-radius: 3px;
+  margin-bottom: 28px;
+  overflow: hidden;
+}
+.stepper-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--blue-700), var(--blue-500));
+  transition: width .5s ease;
+  border-radius: 3px;
+  width: 5%;
+}
+
+/* ────────────────────────────────────────
+   CARD
+──────────────────────────────────────── */
+.card {
+  background: #fff;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.card-head {
+  padding: 20px 28px;
+  background: linear-gradient(135deg, var(--blue-900) 0%, var(--blue-700) 100%);
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+.card-head.green { background: linear-gradient(135deg, #0a4e2f 0%, var(--green-700) 100%); }
+.card-head.indigo { background: linear-gradient(135deg, #1e1b6e 0%, #3730a3 100%); }
+
+.card-head-icon {
+  width: 40px; height: 40px;
+  background: rgba(255,255,255,.15);
+  border-radius: var(--radius-sm);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; color: #fff;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.card-head-title { color: #fff; font-size: 16px; font-weight: 700; }
+.card-head-sub   { color: rgba(255,255,255,.65); font-size: 12px; margin-top: 3px; }
+
+.card-body { padding: 28px; }
+.card-foot {
+  padding: 18px 28px;
+  background: var(--gray-50);
+  border-top: 1px solid var(--gray-200);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* ────────────────────────────────────────
+   PANELS
+──────────────────────────────────────── */
+.wiz-panel { display: none; animation: fadeUp .3s ease; }
+.wiz-panel.active { display: block; }
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ────────────────────────────────────────
+   FORM ELEMENTS
+──────────────────────────────────────── */
+.field     { margin-bottom: 18px; }
+.field:last-child { margin-bottom: 0; }
+.field-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gray-700);
+  margin-bottom: 6px;
+}
+.req { color: var(--red-600); margin-left: 2px; }
+.hint { font-size: 11px; color: var(--gray-500); margin-top: 5px; line-height: 1.5; }
+
+input[type=text],
+input[type=email],
+textarea,
+select {
+  width: 100%;
+  height: 40px;
+  padding: 0 12px;
+  font-family: 'Inter', sans-serif;
+  font-size: 13.5px;
+  color: var(--gray-900);
+  background: #fff;
+  border: 1.5px solid var(--gray-300);
+  border-radius: var(--radius-sm);
+  outline: none;
+  transition: border-color .2s, box-shadow .2s;
+  appearance: none;
+}
+textarea {
+  height: auto;
+  padding: 10px 12px;
+  resize: vertical;
+  line-height: 1.6;
+}
+select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%2364748b'%3E%3Cpath fill-rule='evenodd' d='M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 16px;
+  padding-right: 36px;
+  cursor: pointer;
+}
+input:focus, textarea:focus, select:focus {
+  border-color: var(--blue-500);
+  box-shadow: 0 0 0 3px rgba(37,99,235,.12);
+}
+input::placeholder, textarea::placeholder { color: #a8b4c4; }
+
+.input-group {
+  display: flex;
+  gap: 8px;
+}
+.input-group input { flex: 1; }
+.btn-search {
+  height: 40px; width: 40px;
+  background: var(--gray-100);
+  border: 1.5px solid var(--gray-300);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--gray-700);
+  transition: all .2s;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.btn-search:hover { background: var(--blue-50); border-color: var(--blue-500); color: var(--blue-500); }
+
+/* ── Grid row ── */
+.row { display: flex; gap: 16px; flex-wrap: wrap; }
+.col-2 { flex: 0 0 calc(16.666% - 8px); }
+.col-3 { flex: 0 0 calc(25% - 12px); }
+.col-4 { flex: 0 0 calc(33.333% - 11px); }
+.col-5 { flex: 0 0 calc(41.666% - 9px); }
+.col-6 { flex: 0 0 calc(50% - 8px); }
+.col-7 { flex: 0 0 calc(58.333% - 7px); }
+.col-8 { flex: 0 0 calc(66.666% - 5px); }
+.col-12 { flex: 0 0 100%; }
+@media (max-width: 560px) {
+  .col-3,.col-4,.col-5,.col-6,.col-7,.col-8 { flex: 0 0 100%; }
+  .col-2 { flex: 0 0 calc(50% - 8px); }
+}
+
+/* ────────────────────────────────────────
+   SECTION DIVIDER
+──────────────────────────────────────── */
+.section-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 24px 0 16px;
+}
+.section-divider-icon {
+  width: 26px; height: 26px;
+  background: var(--blue-50);
+  border: 1.5px solid var(--blue-100);
+  border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px;
+  color: var(--blue-500);
+  flex-shrink: 0;
+}
+.section-divider-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .8px;
+  color: var(--gray-500);
+}
+.section-divider-line {
+  flex: 1;
+  height: 1px;
+  background: var(--gray-200);
+}
+
+/* ────────────────────────────────────────
+   OPTION CARDS (comprobante / tipo persona)
+──────────────────────────────────────── */
+.option-group { display: flex; gap: 10px; flex-wrap: wrap; }
+.option-card {
+  flex: 1; min-width: 100px;
+  border: 1.5px solid var(--gray-200);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  cursor: pointer;
+  transition: all .2s;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  user-select: none;
+  background: #fff;
+}
+.option-card:hover { border-color: var(--blue-500); background: var(--blue-50); }
+.option-card.sel   { border-color: var(--blue-500); background: var(--blue-50); box-shadow: 0 0 0 3px rgba(37,99,235,.1); }
+.oc-icon {
+  width: 34px; height: 34px;
+  border-radius: var(--radius-sm);
+  background: var(--gray-100);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; color: var(--gray-500);
+  transition: all .2s;
+  flex-shrink: 0;
+}
+.option-card.sel .oc-icon { background: var(--blue-100); color: var(--blue-700); }
+.oc-title { font-size: 13px; font-weight: 700; color: var(--gray-700); }
+.oc-sub   { font-size: 11px; color: var(--gray-500); margin-top: 1px; }
+.option-card.sel .oc-title { color: var(--blue-700); }
+.oc-check {
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  border: 1.5px solid var(--gray-300);
+  margin-left: auto;
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px; color: transparent;
+  transition: all .2s;
+}
+.option-card.sel .oc-check { background: var(--blue-500); border-color: var(--blue-500); color: #fff; }
+
+/* ────────────────────────────────────────
+   TOGGLE YES/NO
+──────────────────────────────────────── */
+.toggle-row  { display: flex; gap: 8px; }
+.toggle-pill {
+  flex: 1;
+  height: 38px;
+  border: 1.5px solid var(--gray-200);
+  border-radius: 20px;
+  font-size: 13px; font-weight: 600;
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  cursor: pointer;
+  transition: all .2s;
+  color: var(--gray-500);
+  user-select: none;
+  background: #fff;
+}
+.toggle-pill:hover { border-color: var(--gray-400); }
+.toggle-pill.active-no  { background: var(--gray-100); border-color: var(--gray-400); color: var(--gray-700); }
+.toggle-pill.active-yes { background: var(--blue-50);  border-color: var(--blue-500);  color: var(--blue-700); box-shadow: 0 0 0 3px rgba(37,99,235,.1); }
+
+/* ────────────────────────────────────────
+   FILE UPLOAD
+──────────────────────────────────────── */
+.upload-zone {
+  border: 1.5px dashed var(--gray-300);
+  border-radius: var(--radius);
+  padding: 18px 16px;
+  cursor: pointer;
+  transition: all .25s;
+  background: var(--gray-50);
+  position: relative;
+  text-align: center;
+}
+.upload-zone:hover { border-color: var(--blue-500); background: var(--blue-50); }
+.upload-zone.has-file { border-color: var(--green-500); background: var(--green-50); border-style: solid; }
+.upload-zone input[type=file] {
+  position: absolute; inset: 0;
+  opacity: 0; cursor: pointer;
+  width: 100%; height: 100%;
+}
+.uz-icon { font-size: 22px; color: var(--gray-400); margin-bottom: 6px; }
+.upload-zone.has-file .uz-icon { color: var(--green-500); }
+.uz-main { font-size: 13px; font-weight: 600; color: var(--gray-700); }
+.uz-file { font-size: 12px; font-weight: 600; color: var(--green-700); margin-top: 4px; display: none; }
+.upload-zone.has-file .uz-file { display: block; }
+.upload-zone.has-file .uz-empty { display: none; }
+.uz-formats { font-size: 11px; color: var(--gray-500); margin-top: 4px; }
+
+/* ────────────────────────────────────────
+   INFO / ALERT BOXES
+──────────────────────────────────────── */
+.info-banner {
+  background: var(--blue-50);
+  border: 1px solid var(--blue-100);
+  border-left: 3px solid var(--blue-500);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  font-size: 12px;
+  color: #1e3a8a;
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+.info-banner i { margin-top: 1px; flex-shrink: 0; color: var(--blue-500); }
+
+.warn-banner {
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  border-left: 3px solid #f59e0b;
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  font-size: 12px;
+  color: #78350f;
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  margin-bottom: 16px;
+}
+.warn-banner i { flex-shrink: 0; margin-top: 1px; }
+
+/* ────────────────────────────────────────
+   BUTTONS
+──────────────────────────────────────── */
+.btn {
+  height: 40px;
+  padding: 0 20px;
+  border-radius: var(--radius-sm);
+  font-family: 'Inter', sans-serif;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  display: inline-flex; align-items: center; gap: 7px;
+  transition: all .2s;
+  white-space: nowrap;
+}
+.btn-primary {
+  background: var(--blue-700);
+  color: #fff;
+  box-shadow: 0 1px 3px rgba(26,64,144,.3);
+}
+.btn-primary:hover { background: var(--blue-900); }
+.btn-ghost {
+  background: transparent;
+  color: var(--gray-500);
+  border: 1.5px solid var(--gray-200);
+}
+.btn-ghost:hover { background: var(--gray-100); color: var(--gray-700); border-color: var(--gray-300); }
+.btn-success {
+  height: 44px;
+  padding: 0 28px;
+  font-size: 14px;
+  background: var(--green-700);
+  color: #fff;
+  box-shadow: 0 1px 4px rgba(13,107,64,.3);
+}
+.btn-success:hover { background: #0a5230; }
+.btn-success:disabled { background: #9fbfb0; cursor: not-allowed; box-shadow: none; }
+.btn-link {
+  background: none; border: none;
+  color: var(--blue-500);
+  font-size: 13px; font-weight: 600;
+  cursor: pointer; padding: 0;
+  display: inline-flex; align-items: center; gap: 4px;
+}
+.btn-link:hover { color: var(--blue-700); }
+
+/* ────────────────────────────────────────
+   RESUMEN
+──────────────────────────────────────── */
+.summary-block {
+  background: var(--gray-50);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+.summary-block-head {
+  padding: 10px 16px;
+  background: var(--gray-100);
+  border-bottom: 1px solid var(--gray-200);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .6px;
+  color: var(--gray-700);
+}
+.summary-block-head i { color: var(--blue-500); }
+.summary-body { padding: 4px 0; }
+.summary-row {
+  display: flex;
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--gray-200);
+  font-size: 13px;
+  gap: 12px;
+}
+.summary-row:last-child { border-bottom: none; }
+.sk { color: var(--gray-500); min-width: 160px; flex-shrink: 0; font-size: 12px; }
+.sv { color: var(--gray-900); font-weight: 600; word-break: break-word; }
+
+/* ── Accept box ── */
+.accept-box {
+  background: var(--blue-50);
+  border: 1.5px solid var(--blue-100);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin-top: 20px;
+}
+.accept-box input[type=checkbox] {
+  width: 16px; height: 16px;
+  accent-color: var(--blue-700);
+  flex-shrink: 0;
+  margin-top: 2px;
+  cursor: pointer;
+}
+.accept-box label { font-size: 12.5px; color: var(--gray-700); cursor: pointer; line-height: 1.6; }
+.accept-box a { font-weight: 600; }
+
+/* step label in foot */
+.step-label-foot { font-size: 12px; color: var(--gray-500); }
+
+/* ────────────────────────────────────────
+   CONFIRM SCREEN
+──────────────────────────────────────── */
+.confirm-wrap {
+  text-align: center;
+  padding: 52px 28px 48px;
+}
+.confirm-icon-ring {
+  width: 80px; height: 80px;
+  border-radius: 50%;
+  background: var(--green-100);
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 36px; color: var(--green-700);
+  margin-bottom: 20px;
+  animation: popIn .4s cubic-bezier(.34,1.56,.64,1);
+}
+@keyframes popIn {
+  from { transform: scale(.5); opacity: 0; }
+  to   { transform: scale(1);  opacity: 1; }
+}
+.confirm-title  { font-size: 22px; font-weight: 800; color: var(--gray-900); }
+.confirm-sub    { font-size: 13.5px; color: var(--gray-500); margin-top: 8px; line-height: 1.7; max-width: 380px; margin-left: auto; margin-right: auto; }
+.expediente-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--green-50);
+  border: 1.5px solid var(--green-100);
+  border-radius: var(--radius);
+  padding: 12px 22px;
+  margin-top: 20px;
+}
+.expediente-badge .exp-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .6px; color: var(--green-700); }
+.expediente-badge .exp-num   { font-size: 18px; font-weight: 800; color: var(--green-700); letter-spacing: .5px; }
+.confirm-actions { margin-top: 28px; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+
+/* ────────────────────────────────────────
+   TOAST
+──────────────────────────────────────── */
+#toast {
+  position: fixed;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--gray-900);
+  color: #fff;
+  padding: 11px 20px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  z-index: 9999;
+  box-shadow: 0 8px 24px rgba(0,0,0,.2);
+  max-width: 340px;
+  text-align: center;
+  display: none;
+  opacity: 0;
+  transition: opacity .25s, transform .25s;
+}
+#toast.show { display: block; opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ────────────────────────────────────────
+   RESPONSIVE
+──────────────────────────────────────── */
+@media (max-width: 600px) {
+  .page-wrapper { padding: 16px 14px 50px; }
+  .card-body { padding: 20px 18px; }
+  .card-foot { padding: 14px 18px; }
+  .card-head { padding: 16px 18px; }
+  .step-info { display: none; }
+  .option-group { flex-direction: column; }
+  .page-title { font-size: 17px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════ HEADER ══════════════ -->
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-brand">
+      <div class="header-logo">EP</div>
+      <div>
+        <div class="header-title">El Peruano</div>
+        <div class="header-sub">Diario Oficial del Bicentenario</div>
+      </div>
+    </div>
+    <div class="header-badge"><i class="fas fa-lock" style="font-size:10px;margin-right:5px;"></i>Portal Seguro</div>
+  </div>
+</header>
+
+<!-- ══════════════ CONTENT ══════════════ -->
+<div class="page-wrapper">
+
+  <!-- Título -->
+  <div style="margin-bottom:20px">
+    <div class="page-title">Solicitud de publicación</div>
+    <div class="page-subtitle">Complete los tres pasos para enviar su aviso al Diario Oficial El Peruano.</div>
+  </div>
+
+  <!-- Stepper -->
+  <div class="stepper" id="stepper">
+    <div class="step-node is-active" id="st1">
+      <div class="step-bubble" id="sb1">1</div>
+      <div class="step-info">
+        <div class="step-sup">Paso 1</div>
+        <div class="step-name">Datos del aviso</div>
+      </div>
+    </div>
+    <div class="step-connector"><div class="step-connector-fill" id="conn1"></div></div>
+    <div class="step-node" id="st2">
+      <div class="step-bubble" id="sb2">2</div>
+      <div class="step-info">
+        <div class="step-sup">Paso 2</div>
+        <div class="step-name">Facturación</div>
+      </div>
+    </div>
+    <div class="step-connector"><div class="step-connector-fill" id="conn2"></div></div>
+    <div class="step-node" id="st3">
+      <div class="step-bubble" id="sb3">3</div>
+      <div class="step-info">
+        <div class="step-sup">Paso 3</div>
+        <div class="step-name">Confirmar</div>
+      </div>
+    </div>
+  </div>
+  <div class="stepper-progress">
+    <div class="stepper-progress-fill" id="progBar" style="width:5%"></div>
+  </div>
+
+  <!-- ═══════════════════════════════════
+       PANEL 1 — DATOS DEL AVISO
+  ═══════════════════════════════════ -->
+  <div class="wiz-panel active" id="panel1">
+    <div class="card">
+      <div class="card-head">
+        <div class="card-head-icon"><i class="fas fa-file-signature"></i></div>
+        <div>
+          <div class="card-head-title">Datos del aviso</div>
+          <div class="card-head-sub">Información general y archivos del dispositivo a publicar</div>
+        </div>
+      </div>
+      <div class="card-body">
+
+        <div class="field">
+          <label class="field-label">Título del aviso <span class="req">*</span></label>
+          <input type="text" id="TituloAviso" maxlength="200"
+                 placeholder="Ej: Convocatoria a Junta General de Accionistas 2026">
+          <div class="hint">Ingrese una descripción breve del aviso que desea publicar.</div>
+        </div>
+
+        <div class="row">
+          <div class="col-6 field">
+            <label class="field-label">¿Representa a una agencia?</label>
+            <div class="toggle-row">
+              <div class="toggle-pill active-no" id="tpAgNo" onclick="setToggle('agencia',false)">
+                <i class="fas fa-user" style="font-size:11px"></i> No
+              </div>
+              <div class="toggle-pill" id="tpAgSi" onclick="setToggle('agencia',true)">
+                <i class="fas fa-building" style="font-size:11px"></i> Sí, soy agencia
+              </div>
+            </div>
+            <input type="hidden" id="EsAgencia" value="0">
+          </div>
+          <div class="col-6 field">
+            <label class="field-label">¿Es un aviso gratuito?</label>
+            <div class="toggle-row">
+              <div class="toggle-pill active-no" id="tpGrNo" onclick="setToggle('gratuito',false)">
+                <i class="fas fa-times" style="font-size:11px"></i> No
+              </div>
+              <div class="toggle-pill" id="tpGrSi" onclick="setToggle('gratuito',true)">
+                <i class="fas fa-check" style="font-size:11px"></i> Sí
+              </div>
+            </div>
+            <input type="hidden" id="EsGratuito" value="0">
+          </div>
+        </div>
+
+        <!-- Gratuidad -->
+        <div id="secGratuidad" style="display:none">
+          <div class="warn-banner">
+            <i class="fas fa-triangle-exclamation"></i>
+            Los avisos gratuitos requieren un documento de sustento emitido por la entidad competente.
+          </div>
+          <div class="row">
+            <div class="col-4 field">
+              <label class="field-label">Tipo de documento <span class="req">*</span></label>
+              <select id="TipoDocGratuidad">
+                <option value="">Seleccione</option>
+                <option>Carta</option>
+                <option>Oficio</option>
+              </select>
+            </div>
+            <div class="col-3 field">
+              <label class="field-label">Número <span class="req">*</span></label>
+              <input type="text" id="NumDocGratuidad" maxlength="20" placeholder="001">
+            </div>
+            <div class="col-2 field">
+              <label class="field-label">Año <span class="req">*</span></label>
+              <input type="text" id="AnioDocGratuidad" maxlength="4" placeholder="2026">
+            </div>
+            <div class="col-3 field">
+              <label class="field-label">Sigla</label>
+              <input type="text" id="SiglaDocGratuidad" maxlength="20" placeholder="RR.HH.">
+            </div>
+          </div>
+        </div>
+
+        <!-- Archivos -->
+        <div class="section-divider">
+          <div class="section-divider-icon"><i class="fas fa-paperclip"></i></div>
+          <div class="section-divider-label">Archivos adjuntos</div>
+          <div class="section-divider-line"></div>
+        </div>
+
+        <div class="field">
+          <label class="field-label" id="lblPrincipal">
+            Texto del aviso en formato WORD o EXCEL <span class="req">*</span>
+          </label>
+          <div class="upload-zone" id="uzP" onclick="document.getElementById('filePrincipal').click()">
+            <input type="file" id="filePrincipal" accept=".doc,.docx,.xls,.xlsx,.pdf"
+                   onchange="onFile(this,'uzP','uzPN')">
+            <div class="uz-icon"><i class="fas fa-cloud-arrow-up"></i></div>
+            <div class="uz-main uz-empty">Haga clic para seleccionar el archivo</div>
+            <div class="uz-file" id="uzPN"></div>
+            <div class="uz-formats">WORD (.docx) · EXCEL (.xlsx) · Máx. 25 MB</div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label">
+            Aviso original (copia firmada) <span class="req">*</span>
+          </label>
+          <div class="upload-zone" id="uzS" onclick="document.getElementById('fileSecundario').click()">
+            <input type="file" id="fileSecundario" accept=".pdf,.jpg,.jpeg,.png"
+                   onchange="onFile(this,'uzS','uzSN')">
+            <div class="uz-icon"><i class="fas fa-file-pdf"></i></div>
+            <div class="uz-main uz-empty">Haga clic para adjuntar el aviso original</div>
+            <div class="uz-file" id="uzSN"></div>
+            <div class="uz-formats">PDF · JPG · PNG · Máx. 25 MB</div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label">
+            Archivos complementarios
+            <span style="font-weight:400;color:var(--gray-500);font-size:12px;margin-left:4px">(opcional)</span>
+          </label>
+          <div class="upload-zone" id="uzA" onclick="document.getElementById('fileAnexo').click()">
+            <input type="file" id="fileAnexo" multiple accept=".pdf,.jpg,.jpeg,.doc,.docx"
+                   onchange="onFile(this,'uzA','uzAN')">
+            <div class="uz-icon"><i class="fas fa-folder-plus"></i></div>
+            <div class="uz-main uz-empty">Adjunte documentos adicionales si los tuviera</div>
+            <div class="uz-file" id="uzAN"></div>
+            <div class="uz-formats">PDF · JPG · WORD · Puede seleccionar varios archivos</div>
+          </div>
+        </div>
+
+        <div class="field" style="margin-top:4px">
+          <label class="field-label">
+            Observaciones
+            <span style="font-weight:400;color:var(--gray-500);font-size:12px;margin-left:4px">(opcional)</span>
+          </label>
+          <textarea id="Observaciones" rows="2" maxlength="500"
+                    placeholder="Indique instrucciones especiales o información adicional sobre su aviso..."></textarea>
+          <div class="hint">Máximo 500 caracteres.</div>
+        </div>
+
+      </div>
+      <div class="card-foot">
+        <span class="step-label-foot">Paso 1 de 3</span>
+        <button class="btn btn-primary" onclick="goTo(2)">
+          Continuar <i class="fas fa-arrow-right"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════
+       PANEL 2 — FACTURACIÓN
+  ═══════════════════════════════════ -->
+  <div class="wiz-panel" id="panel2">
+    <div class="card">
+      <div class="card-head indigo">
+        <div class="card-head-icon"><i class="fas fa-receipt"></i></div>
+        <div>
+          <div class="card-head-title">Datos de facturación</div>
+          <div class="card-head-sub">Información para la emisión de su comprobante de pago</div>
+        </div>
+      </div>
+      <div class="card-body">
+
+        <div class="field">
+          <label class="field-label">¿Qué comprobante necesita? <span class="req">*</span></label>
+          <div class="option-group">
+            <div class="option-card" id="ocF" onclick="selOpt('comprobante','F',this)">
+              <div class="oc-icon"><i class="fas fa-file-invoice-dollar"></i></div>
+              <div>
+                <div class="oc-title">Factura</div>
+                <div class="oc-sub">Requiere RUC</div>
+              </div>
+              <div class="oc-check"><i class="fas fa-check"></i></div>
+            </div>
+            <div class="option-card" id="ocB" onclick="selOpt('comprobante','B',this)">
+              <div class="oc-icon"><i class="fas fa-receipt"></i></div>
+              <div>
+                <div class="oc-title">Boleta</div>
+                <div class="oc-sub">Para personas naturales</div>
+              </div>
+              <div class="oc-check"><i class="fas fa-check"></i></div>
+            </div>
+          </div>
+          <input type="hidden" id="TipoComprobante">
+        </div>
+
+        <div class="row">
+          <div class="col-6 field">
+            <label class="field-label">Forma de pago <span class="req">*</span></label>
+            <select id="FormaPago">
+              <option value="">Seleccione</option>
+              <option value="CO">Contado</option>
+              <option value="CR">Crédito</option>
+            </select>
+          </div>
+          <div class="col-6 field">
+            <label class="field-label">Localidad <span class="req">*</span></label>
+            <select id="Localidad">
+              <option value="">Seleccione</option>
+              <option>Lima</option>
+              <option>Arequipa</option>
+              <option>Trujillo</option>
+              <option>Cusco</option>
+              <option>Piura</option>
+              <option>Iquitos</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label">Descripción de la solicitud</label>
+          <input type="text" id="DescSolicitud" maxlength="255"
+                 placeholder="Ej: Publicación de convocatoria a asamblea ordinaria de accionistas">
+        </div>
+
+        <!-- Datos del cliente -->
+        <div class="section-divider">
+          <div class="section-divider-icon"><i class="fas fa-user-circle"></i></div>
+          <div class="section-divider-label">Datos del cliente</div>
+          <div class="section-divider-line"></div>
+        </div>
+
+        <div class="field">
+          <label class="field-label">Tipo de persona <span class="req">*</span></label>
+          <div class="option-group">
+            <div class="option-card" onclick="selOpt('persona','PN',this)">
+              <div class="oc-icon"><i class="fas fa-user"></i></div>
+              <div>
+                <div class="oc-title">Persona natural</div>
+                <div class="oc-sub">DNI / Pasaporte</div>
+              </div>
+              <div class="oc-check"><i class="fas fa-check"></i></div>
+            </div>
+            <div class="option-card" onclick="selOpt('persona','PJ',this)">
+              <div class="oc-icon"><i class="fas fa-building"></i></div>
+              <div>
+                <div class="oc-title">Persona jurídica</div>
+                <div class="oc-sub">Empresa / RUC</div>
+              </div>
+              <div class="oc-check"><i class="fas fa-check"></i></div>
+            </div>
+            <div class="option-card" onclick="selOpt('persona','IG',this)">
+              <div class="oc-icon"><i class="fas fa-landmark"></i></div>
+              <div>
+                <div class="oc-title">Institución</div>
+                <div class="oc-sub">Entidad gubernamental</div>
+              </div>
+              <div class="oc-check"><i class="fas fa-check"></i></div>
+            </div>
+          </div>
+          <input type="hidden" id="TipoPersona">
+        </div>
+
+        <div class="row">
+          <div class="col-4 field">
+            <label class="field-label">Tipo de documento <span class="req">*</span></label>
+            <select id="TipoDocumento">
+              <option value="">Seleccione</option>
+              <option value="DNI">DNI</option>
+              <option value="RUC">RUC</option>
+              <option value="CE">Carné de Extranjería</option>
+              <option value="PAS">Pasaporte</option>
+            </select>
+          </div>
+          <div class="col-8 field">
+            <label class="field-label">Número de documento <span class="req">*</span></label>
+            <div class="input-group">
+              <input type="text" id="NumeroDocumento" maxlength="20" placeholder="Ingrese número">
+              <button class="btn-search" onclick="buscarDoc()" title="Buscar y autocompletar datos">
+                <i class="fas fa-search"></i>
+              </button>
+            </div>
+            <div class="hint">Haga clic en <i class="fas fa-search"></i> para completar sus datos automáticamente.</div>
+          </div>
+        </div>
+
+        <!-- Nombre persona natural -->
+        <div id="secPN">
+          <div class="row">
+            <div class="col-6 field">
+              <label class="field-label">Nombres <span class="req">*</span></label>
+              <input type="text" id="Nombres" maxlength="150" placeholder="Ingrese sus nombres">
+            </div>
+            <div class="col-6 field">
+              <label class="field-label">Apellidos <span class="req">*</span></label>
+              <input type="text" id="Apellidos" maxlength="150" placeholder="Ingrese sus apellidos">
+            </div>
+          </div>
+        </div>
+
+        <!-- Razón social -->
+        <div id="secPJ" style="display:none">
+          <div class="field">
+            <label class="field-label">Razón social <span class="req">*</span></label>
+            <input type="text" id="RazonSocial" maxlength="255" placeholder="Nombre de la empresa o institución">
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label">Dirección <span class="req">*</span></label>
+          <input type="text" id="Direccion" maxlength="255" placeholder="Calle, número, urbanización">
+        </div>
+
+        <div class="row">
+          <div class="col-4 field">
+            <label class="field-label">Departamento <span class="req">*</span></label>
+            <select id="Departamento" onchange="cargarProv()">
+              <option value="">Seleccione</option>
+              <option>Lima</option>
+              <option>Arequipa</option>
+              <option>La Libertad</option>
+              <option>Cusco</option>
+              <option>Piura</option>
+            </select>
+          </div>
+          <div class="col-4 field">
+            <label class="field-label">Provincia <span class="req">*</span></label>
+            <select id="Provincia" onchange="cargarDist()">
+              <option value="">Seleccione</option>
+            </select>
+          </div>
+          <div class="col-4 field">
+            <label class="field-label">Distrito <span class="req">*</span></label>
+            <select id="Distrito">
+              <option value="">Seleccione</option>
+            </select>
+          </div>
+        </div>
+
+      </div>
+      <div class="card-foot">
+        <button class="btn btn-ghost" onclick="goTo(1)">
+          <i class="fas fa-arrow-left"></i> Volver
+        </button>
+        <button class="btn btn-primary" onclick="goTo(3)">
+          Continuar <i class="fas fa-arrow-right"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════
+       PANEL 3 — CONFIRMAR
+  ═══════════════════════════════════ -->
+  <div class="wiz-panel" id="panel3">
+    <div class="card">
+      <div class="card-head green">
+        <div class="card-head-icon"><i class="fas fa-clipboard-check"></i></div>
+        <div>
+          <div class="card-head-title">Confirmar y enviar solicitud</div>
+          <div class="card-head-sub">Revise su información antes de confirmar el envío</div>
+        </div>
+      </div>
+      <div class="card-body">
+
+        <div class="info-banner" style="margin-bottom:20px">
+          <i class="fas fa-circle-info"></i>
+          <span>Si necesita corregir algo, haga clic en <strong>Volver</strong> para editar los pasos anteriores.</span>
+        </div>
+
+        <div class="summary-block">
+          <div class="summary-block-head">
+            <i class="fas fa-file-signature"></i> Datos del aviso
+            <button class="btn-link" style="margin-left:auto" onclick="goTo(1)">
+              <i class="fas fa-pen" style="font-size:10px"></i> Editar
+            </button>
+          </div>
+          <div class="summary-body">
+            <div class="summary-row"><span class="sk">Título</span><span class="sv" id="r_titulo">—</span></div>
+            <div class="summary-row"><span class="sk">Es agencia</span><span class="sv" id="r_agencia">No</span></div>
+            <div class="summary-row"><span class="sk">Es gratuito</span><span class="sv" id="r_gratuito">No</span></div>
+            <div class="summary-row"><span class="sk">Archivo principal</span><span class="sv" id="r_arch1">—</span></div>
+            <div class="summary-row"><span class="sk">Aviso original</span><span class="sv" id="r_arch2">—</span></div>
+            <div class="summary-row"><span class="sk">Observaciones</span><span class="sv" id="r_obs">—</span></div>
+          </div>
+        </div>
+
+        <div class="summary-block">
+          <div class="summary-block-head">
+            <i class="fas fa-receipt"></i> Facturación
+            <button class="btn-link" style="margin-left:auto" onclick="goTo(2)">
+              <i class="fas fa-pen" style="font-size:10px"></i> Editar
+            </button>
+          </div>
+          <div class="summary-body">
+            <div class="summary-row"><span class="sk">Comprobante</span><span class="sv" id="r_comp">—</span></div>
+            <div class="summary-row"><span class="sk">Forma de pago</span><span class="sv" id="r_pago">—</span></div>
+            <div class="summary-row"><span class="sk">Localidad</span><span class="sv" id="r_loc">—</span></div>
+            <div class="summary-row"><span class="sk">Tipo de persona</span><span class="sv" id="r_tpersona">—</span></div>
+            <div class="summary-row"><span class="sk">Documento</span><span class="sv" id="r_doc">—</span></div>
+            <div class="summary-row"><span class="sk">Nombre / Razón social</span><span class="sv" id="r_nombre">—</span></div>
+            <div class="summary-row"><span class="sk">Dirección</span><span class="sv" id="r_dir">—</span></div>
+          </div>
+        </div>
+
+        <div class="accept-box">
+          <input type="checkbox" id="chkAcepto">
+          <label for="chkAcepto">
+            Declaro que la información proporcionada es verídica y que el contenido del aviso es de mi entera responsabilidad.
+            He leído y acepto los <a href="#">Términos y Condiciones</a> del servicio de publicaciones del Diario Oficial El Peruano.
+          </label>
+        </div>
+
+      </div>
+      <div class="card-foot">
+        <button class="btn btn-ghost" onclick="goTo(2)">
+          <i class="fas fa-arrow-left"></i> Volver
+        </button>
+        <button class="btn btn-success" id="btnEnviar" onclick="enviar()">
+          <i class="fas fa-paper-plane"></i> Enviar solicitud
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════
+       CONFIRMACIÓN
+  ═══════════════════════════════════ -->
+  <div class="wiz-panel" id="panelOk">
+    <div class="card">
+      <div class="confirm-wrap">
+        <div class="confirm-icon-ring"><i class="fas fa-check"></i></div>
+        <div class="confirm-title">Solicitud enviada exitosamente</div>
+        <div class="confirm-sub">
+          Su solicitud ha sido registrada en nuestro sistema.<br>
+          Recibirá la confirmación y el detalle en su correo electrónico.
+        </div>
+        <div class="expediente-badge">
+          <div>
+            <div class="exp-label">N° de Expediente</div>
+            <div class="exp-num" id="nroExp">SP-2026-00124</div>
+          </div>
+        </div>
+        <div style="margin-top:12px">
+          <div class="hint" style="font-size:12px;">Guarde este número para hacer seguimiento de su solicitud.</div>
+        </div>
+        <div class="confirm-actions">
+          <button class="btn btn-primary" onclick="location.reload()">
+            <i class="fas fa-plus"></i> Nueva solicitud
+          </button>
+          <button class="btn btn-ghost">
+            <i class="fas fa-list-check"></i> Mis solicitudes
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /page-wrapper -->
+
+<!-- Toast -->
+<div id="toast"></div>
+
+<!-- ══════════════ SCRIPTS ══════════════ -->
+<script>
+'use strict';
+
+let paso = 1;
+const progMap = { 1: 10, 2: 55, 3: 90 };
+
+/* ── Navegación ── */
+function goTo(dest) {
+  if (dest > paso && !validar(paso)) return;
+
+  document.getElementById('panel' + paso).classList.remove('active');
+  setStepDone(paso);
+
+  paso = dest;
+  document.getElementById('panel' + paso).classList.add('active');
+  setStepActive(paso);
+  document.getElementById('progBar').style.width = progMap[paso] + '%';
+
+  if (paso === 3) buildResumen();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function setStepDone(n) {
+  const el = document.getElementById('st' + n);
+  el.classList.remove('is-active');
+  el.classList.add('is-done');
+  document.getElementById('sb' + n).innerHTML = '<i class="fas fa-check" style="font-size:11px"></i>';
+  if (n < 3) document.getElementById('conn' + n).style.width = '100%';
+}
+
+function setStepActive(n) {
+  const el = document.getElementById('st' + n);
+  el.classList.remove('is-done');
+  el.classList.add('is-active');
+  document.getElementById('sb' + n).textContent = n;
+}
+
+/* ── Validación ── */
+function validar(p) {
+  if (p === 1) {
+    if (!g('TituloAviso').value.trim())    return toast('Ingrese el título del aviso.');
+    if (!g('filePrincipal').files.length)  return toast('Adjunte el archivo principal del aviso.');
+    if (!g('fileSecundario').files.length) return toast('Adjunte el aviso original (PDF o imagen).');
+  }
+  if (p === 2) {
+    if (!g('TipoComprobante').value)       return toast('Seleccione el tipo de comprobante.');
+    if (!g('FormaPago').value)             return toast('Seleccione la forma de pago.');
+    if (!g('Localidad').value)             return toast('Seleccione la localidad.');
+    if (!g('TipoDocumento').value)         return toast('Seleccione el tipo de documento.');
+    if (!g('NumeroDocumento').value.trim()) return toast('Ingrese el número de documento.');
+    if (!g('Direccion').value.trim())      return toast('Ingrese la dirección.');
+  }
+  return true;
+}
+
+/* ── Toggles Sí/No ── */
+function setToggle(tipo, si) {
+  if (tipo === 'agencia') {
+    g('EsAgencia').value = si ? '1' : '0';
+    g('tpAgSi').className = 'toggle-pill ' + (si ? 'active-yes' : '');
+    g('tpAgNo').className = 'toggle-pill ' + (!si ? 'active-no' : '');
+    g('lblPrincipal').innerHTML = si
+      ? 'Arte del aviso en PDF <span class="req">*</span>'
+      : 'Texto del aviso en formato WORD o EXCEL <span class="req">*</span>';
+  }
+  if (tipo === 'gratuito') {
+    g('EsGratuito').value = si ? '1' : '0';
+    g('tpGrSi').className = 'toggle-pill ' + (si ? 'active-yes' : '');
+    g('tpGrNo').className = 'toggle-pill ' + (!si ? 'active-no' : '');
+    g('secGratuidad').style.display = si ? 'block' : 'none';
+  }
+}
+
+/* ── Option cards (comprobante / tipo persona) ── */
+const _sel = {};
+function selOpt(grupo, val, el) {
+  // Deselect previous in same group
+  if (_sel[grupo]) _sel[grupo].classList.remove('sel');
+  el.classList.add('sel');
+  _sel[grupo] = el;
+
+  if (grupo === 'comprobante') g('TipoComprobante').value = val;
+  if (grupo === 'persona') {
+    g('TipoPersona').value = val;
+    g('secPN').style.display = (val === 'PN') ? 'block' : 'none';
+    g('secPJ').style.display = (val !== 'PN') ? 'block' : 'none';
+  }
+}
+
+/* ── File upload ── */
+function onFile(input, zoneId, nameId) {
+  const zone = g(zoneId);
+  const nameEl = g(nameId);
+  if (input.files.length) {
+    const nombres = Array.from(input.files).map(f => f.name).join(', ');
+    nameEl.textContent = '✓ ' + nombres;
+    zone.classList.add('has-file');
+  } else {
+    nameEl.textContent = '';
+    zone.classList.remove('has-file');
+  }
+}
+
+/* ── Búsqueda simulada ── */
+function buscarDoc() {
+  const num = g('NumeroDocumento').value.trim();
+  if (!num) return toast('Ingrese un número de documento.');
+  setTimeout(() => {
+    g('Nombres').value   = 'María Elena';
+    g('Apellidos').value = 'Quispe Torres';
+    g('Direccion').value = 'Jr. Ica 380, Lima';
+    toast('✓ Datos encontrados y completados.');
+  }, 600);
+}
+
+/* ── Resumen ── */
+function buildResumen() {
+  const v  = id => (g(id)?.value || '').trim() || '—';
+  const sf = id => { const s = g(id); return s?.selectedIndex > 0 ? s.options[s.selectedIndex].text : '—'; };
+  const fn = id => { const f = g(id)?.files; return f?.length ? Array.from(f).map(x=>x.name).join(', ') : '—'; };
+  const compMap = { F:'Factura', B:'Boleta' };
+  const tpMap   = { PN:'Persona Natural', PJ:'Persona Jurídica', IG:'Institución Gubernamental' };
+
+  g('r_titulo').textContent   = v('TituloAviso');
+  g('r_agencia').textContent  = g('EsAgencia').value === '1' ? 'Sí' : 'No';
+  g('r_gratuito').textContent = g('EsGratuito').value === '1' ? 'Sí' : 'No';
+  g('r_arch1').textContent    = fn('filePrincipal');
+  g('r_arch2').textContent    = fn('fileSecundario');
+  g('r_obs').textContent      = v('Observaciones');
+
+  g('r_comp').textContent    = compMap[v('TipoComprobante')] || '—';
+  g('r_pago').textContent    = sf('FormaPago');
+  g('r_loc').textContent     = sf('Localidad');
+  g('r_tpersona').textContent = tpMap[v('TipoPersona')] || '—';
+  g('r_doc').textContent     = (sf('TipoDocumento') + ' · ' + v('NumeroDocumento')).replace(' · —','');
+  const tp = v('TipoPersona');
+  g('r_nombre').textContent  = tp === 'PN'
+    ? (v('Nombres') + ' ' + v('Apellidos')).trim()
+    : v('RazonSocial');
+  g('r_dir').textContent = [v('Direccion'), sf('Distrito'), sf('Provincia'), sf('Departamento')]
+    .filter(x => x && x !== '—').join(', ') || '—';
+}
+
+/* ── Enviar ── */
+function enviar() {
+  if (!g('chkAcepto').checked)
+    return toast('Debe aceptar los Términos y Condiciones para continuar.');
+
+  const btn = g('btnEnviar');
+  btn.disabled = true;
+  btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Enviando...';
+
+  setTimeout(() => {
+    g('panel3').classList.remove('active');
+    g('panelOk').classList.add('active');
+    g('progBar').style.width = '100%';
+    setStepDone(3);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, 2000);
+}
+
+/* ── Toast ── */
+function toast(msg) {
+  const t = g('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._t);
+  t._t = setTimeout(() => t.classList.remove('show'), 3200);
+  return false;
+}
+
+/* ── Ubigeo simulado ── */
+function cargarProv() {
+  g('Provincia').innerHTML = '<option value="">Seleccione</option><option>Provincia 1</option><option>Provincia 2</option>';
+  g('Distrito').innerHTML  = '<option value="">Seleccione</option>';
+}
+function cargarDist() {
+  g('Distrito').innerHTML  = '<option value="">Seleccione</option><option>Distrito 1</option><option>Distrito 2</option>';
+}
+
+/* ── Helper ── */
+function g(id) { return document.getElementById(id); }
+</script>
+</body>
+</html>

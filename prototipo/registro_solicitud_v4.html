@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solicitud de Publicación — Diario Oficial El Peruano</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root {
+  --blue-900:#0f2a5e; --blue-700:#1a4090; --blue-600:#1d4ed8; --blue-500:#2563eb;
+  --blue-100:#dbeafe; --blue-50:#eff6ff;
+  --indigo-700:#3730a3; --indigo-500:#6366f1; --indigo-100:#e0e7ff; --indigo-50:#eef2ff;
+  --green-700:#0d6b40; --green-500:#16a34a; --green-100:#dcfce7; --green-50:#f0fdf4;
+  --amber-600:#d97706; --amber-100:#fef3c7; --amber-50:#fffbeb;
+  --red-600:#c8102e; --red-50:#fff1f2;
+  --gray-900:#0f172a; --gray-700:#334155; --gray-600:#475569; --gray-500:#64748b;
+  --gray-400:#94a3b8; --gray-300:#cbd5e1; --gray-200:#e2e8f0;
+  --gray-100:#f1f5f9; --gray-50:#f8fafc;
+  --radius-sm:6px; --radius:10px; --radius-lg:16px;
+  --shadow-sm:0 1px 3px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.04);
+  --shadow:0 4px 16px rgba(0,0,0,.08),0 1px 4px rgba(0,0,0,.04);
+  --shadow-lg:0 12px 32px rgba(0,0,0,.10),0 2px 8px rgba(0,0,0,.06);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:15px;scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--gray-100);color:var(--gray-900);min-height:100vh}
+
+/* NAVBAR */
+.navbar{position:fixed;top:0;left:0;right:0;height:56px;background:#fff;border-bottom:1px solid var(--gray-200);display:flex;align-items:center;z-index:200;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.nav-brand{display:flex;align-items:center;padding:0 20px;height:100%;background:#1b2540;flex-shrink:0;text-decoration:none}
+.nav-brand img{height:26px;width:auto}
+.nav-links{display:flex;align-items:stretch;flex:1;height:100%;padding:0 8px;overflow-x:auto;overflow-y:hidden}
+.nav-link{display:flex;align-items:center;gap:6px;padding:0 14px;font-size:.82rem;font-weight:600;color:var(--gray-600);text-decoration:none;border-bottom:3px solid transparent;white-space:nowrap;transition:all .18s;flex-shrink:0}
+.nav-link:hover{color:var(--gray-900);background:var(--gray-50)}
+.nav-link.active{color:var(--red-600);border-bottom-color:var(--red-600)}
+.nav-link.new{color:var(--red-600);font-weight:700}
+.nav-link.new:hover{background:#fff5f5}
+.nav-right{display:flex;align-items:center;gap:8px;padding:0 16px;flex-shrink:0}
+.nav-user{display:flex;align-items:center;gap:8px;padding:4px 10px;border-radius:8px;cursor:pointer;background:none;border:none;font-family:inherit;transition:background .15s}
+.nav-user:hover{background:var(--gray-100)}
+.nav-avatar{width:30px;height:30px;border-radius:50%;background:#1b2540;display:flex;align-items:center;justify-content:center;color:#fff;font-size:.72rem;font-weight:700;flex-shrink:0}
+.nav-uname{font-size:.82rem;font-weight:600;color:var(--gray-700)}
+.nav-div{width:1px;height:22px;background:var(--gray-200)}
+.nav-logout{display:flex;align-items:center;gap:6px;padding:6px 12px;border-radius:8px;border:none;background:none;font-family:inherit;font-size:.82rem;font-weight:600;color:var(--gray-600);cursor:pointer;transition:all .18s}
+.nav-logout:hover{background:#fff1f2;color:var(--red-600)}
+.nav-hamburger{display:none;align-items:center;justify-content:center;width:36px;height:36px;border-radius:8px;border:none;background:none;cursor:pointer;color:var(--gray-600);font-size:1rem;margin-right:8px}
+.mobile-menu{display:none;position:fixed;top:56px;left:0;right:0;background:#fff;border-bottom:1px solid var(--gray-200);box-shadow:0 4px 12px rgba(0,0,0,.08);z-index:199;flex-direction:column;padding:8px 0}
+.mobile-menu.open{display:flex}
+.mobile-link{display:flex;align-items:center;gap:8px;padding:11px 20px;font-size:.88rem;font-weight:600;color:var(--gray-700);text-decoration:none;transition:background .15s}
+.mobile-link:hover{background:var(--gray-50)}
+.mobile-link.active{color:var(--red-600)}
+.mobile-link.new{color:var(--red-600)}
+.mobile-sep{height:1px;background:var(--gray-200);margin:4px 0}
+.pbar-wrap{position:fixed;top:56px;left:0;right:0;height:3px;background:var(--gray-200);z-index:198}
+.pbar-fill{height:100%;background:linear-gradient(90deg,var(--blue-500),var(--indigo-500));transition:width .4s ease}
+@media(max-width:768px){.nav-links{display:none}.nav-hamburger{display:flex}.nav-uname{display:none}}
+
+/* LAYOUT */
+.main{max-width:720px;margin:62px auto 0;padding:24px 16px 60px}
+
+/* STEPPER */
+.stepper{display:flex;align-items:center;margin-bottom:28px}
+.step-item{display:flex;align-items:center;gap:8px;flex:1;min-width:0}
+.step-item:last-child{flex:0}
+.step-circle{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:700;flex-shrink:0;transition:all .3s;border:2px solid var(--gray-300);background:#fff;color:var(--gray-500)}
+.step-item.active .step-circle{background:var(--blue-500);border-color:var(--blue-500);color:#fff;box-shadow:0 0 0 4px var(--blue-100)}
+.step-item.done .step-circle{background:var(--green-500);border-color:var(--green-500);color:#fff}
+.step-label{font-size:.75rem;font-weight:600;color:var(--gray-400);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.step-item.active .step-label{color:var(--blue-600)}
+.step-item.done .step-label{color:var(--green-500)}
+.step-connector{flex:1;height:2px;background:var(--gray-200);position:relative;margin:0 4px}
+.step-connector::after{content:'';position:absolute;left:0;top:0;height:100%;width:0%;background:var(--green-500);transition:width .4s ease}
+.step-connector.filled::after{width:100%}
+
+/* CARD */
+.card{background:#fff;border-radius:var(--radius-lg);box-shadow:var(--shadow);margin-bottom:20px;overflow:hidden}
+.card-hg{padding:16px 20px;color:#fff;background:#1b2540}
+.card-hg.blue,.card-hg.indigo,.card-hg.green{background:#1b2540}
+.card-hg h5{font-size:1rem;font-weight:700;margin-bottom:2px}
+.card-hg p{font-size:.8rem;opacity:.85;margin:0}
+.card-body{padding:20px}
+
+/* SECTION DIVIDER */
+.sec-div{display:flex;align-items:center;gap:10px;margin:20px 0 14px}
+.sec-div:first-child{margin-top:0}
+.sec-icon{width:28px;height:28px;border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;font-size:.8rem;flex-shrink:0}
+.sec-icon.blue{background:var(--blue-100);color:var(--blue-700)}
+.sec-icon.indigo{background:var(--indigo-100);color:var(--indigo-700)}
+.sec-icon.green{background:var(--green-100);color:var(--green-700)}
+.sec-icon.amber{background:var(--amber-100);color:var(--amber-600)}
+.sec-div span{font-size:.8rem;font-weight:700;color:var(--gray-700);text-transform:uppercase;letter-spacing:.6px}
+.sec-div::after{content:'';flex:1;height:1px;background:var(--gray-200)}
+
+/* AGENCIA BANNER */
+.agencia-banner{background:linear-gradient(135deg,var(--blue-50),var(--indigo-50));border:1px solid var(--blue-100);border-radius:var(--radius);padding:14px 16px;display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.agencia-banner-left{display:flex;align-items:center;gap:10px}
+.agencia-icon{width:36px;height:36px;background:var(--blue-100);border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;color:var(--blue-700);font-size:.9rem}
+.agencia-text strong{display:block;font-size:.88rem;font-weight:700;color:var(--gray-900)}
+.agencia-text small{font-size:.76rem;color:var(--gray-500)}
+
+/* TOGGLE PILL */
+.toggle-pill{display:flex;background:var(--gray-200);border-radius:99px;padding:3px;gap:2px;flex-shrink:0}
+.toggle-pill button{padding:5px 14px;border:none;border-radius:99px;font-size:.78rem;font-weight:600;cursor:pointer;background:transparent;color:var(--gray-600);transition:all .2s;font-family:inherit}
+.toggle-pill button.active{background:var(--blue-500);color:#fff;box-shadow:var(--shadow-sm)}
+
+/* OPTION CARDS */
+.opt-group{display:flex;gap:10px;flex-wrap:wrap}
+.opt-card{flex:1;min-width:110px;border:2px solid var(--gray-200);border-radius:var(--radius);padding:12px 14px;cursor:pointer;display:flex;align-items:center;gap:10px;transition:all .2s;background:#fff;user-select:none}
+.opt-card:hover{border-color:#93c5fd;background:var(--blue-50)}
+.opt-card.selected{border-color:var(--blue-500);background:var(--blue-50)}
+.oc-check{width:20px;height:20px;border-radius:50%;border:2px solid var(--gray-300);display:flex;align-items:center;justify-content:center;font-size:.65rem;color:transparent;transition:all .2s;flex-shrink:0}
+.opt-card.selected .oc-check{background:var(--blue-500);border-color:var(--blue-500);color:#fff}
+.opt-label{font-size:.85rem;font-weight:600;color:var(--gray-700)}
+.opt-card.selected .opt-label{color:var(--blue-700)}
+
+/* FORM */
+.fg{margin-bottom:14px}
+.fg:last-child{margin-bottom:0}
+label{display:block;font-size:.78rem;font-weight:600;color:var(--gray-700);margin-bottom:5px}
+label .req{color:var(--red-600);margin-left:2px}
+input[type=text],input[type=email],input[type=tel],select{width:100%;padding:9px 12px;border:1.5px solid var(--gray-300);border-radius:var(--radius-sm);font-family:inherit;font-size:.88rem;color:var(--gray-900);background:#fff;transition:border-color .2s;outline:none}
+input:focus,select:focus{border-color:var(--blue-500);box-shadow:0 0 0 3px var(--blue-100)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-row.trio{grid-template-columns:1fr 1fr 1fr}
+
+/* UPLOAD ZONE */
+.uz{border:2px dashed var(--gray-300);border-radius:var(--radius);padding:16px;text-align:center;cursor:pointer;transition:all .2s;background:var(--gray-50);position:relative;margin-bottom:14px}
+.uz:last-child{margin-bottom:0}
+.uz:hover{border-color:var(--blue-500);background:var(--blue-50)}
+.uz.has-file{border-color:var(--green-500);border-style:solid;background:var(--green-50)}
+.uz input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.uz-icon{font-size:1.3rem;margin-bottom:5px;color:var(--gray-400)}
+.uz.has-file .uz-icon{color:var(--green-500)}
+.uz-label{font-size:.82rem;font-weight:600;color:var(--gray-600)}
+.uz.has-file .uz-label{color:var(--green-700)}
+.uz-hint{font-size:.72rem;color:var(--gray-400);margin-top:2px}
+.uz.has-file .uz-hint{color:var(--green-500)}
+
+/* AVISO CARDS */
+.avisos-list{display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
+.av-card{border:1.5px solid var(--gray-200);border-radius:var(--radius);overflow:hidden;transition:border-color .2s}
+.av-card.complete{border-color:var(--green-500);border-left:4px solid var(--green-500)}
+.av-card.expanded{box-shadow:var(--shadow)}
+.av-head{display:flex;align-items:center;gap:10px;padding:11px 14px;background:var(--gray-50);cursor:pointer;user-select:none;transition:background .15s}
+.av-card.complete .av-head{background:var(--green-50)}
+.av-head:hover{background:var(--gray-100)}
+.av-card.complete .av-head:hover{background:var(--green-100)}
+.av-num{width:26px;height:26px;border-radius:50%;background:var(--blue-100);color:var(--blue-700);display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:800;flex-shrink:0}
+.av-card.complete .av-num{background:var(--green-500);color:#fff}
+.av-title{flex:1;font-size:.88rem;font-weight:700;color:var(--gray-900)}
+.av-badge{font-size:.7rem;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--gray-200);color:var(--gray-600)}
+.av-card.complete .av-badge{background:var(--green-100);color:var(--green-700)}
+.av-actions{display:flex;align-items:center;gap:6px}
+.btn-del{width:26px;height:26px;border-radius:var(--radius-sm);border:1.5px solid var(--gray-300);background:#fff;color:var(--gray-500);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:.75rem;transition:all .2s}
+.btn-del:hover{background:var(--red-50);border-color:var(--red-600);color:var(--red-600)}
+.btn-del:disabled{opacity:.35;cursor:not-allowed;pointer-events:none}
+.av-chevron{font-size:.75rem;color:var(--gray-500);transition:transform .25s}
+.av-card.expanded .av-chevron{transform:rotate(180deg)}
+.av-body{display:none;padding:16px;border-top:1px solid var(--gray-200)}
+.av-card.expanded .av-body{display:block}
+.av-card.complete .av-body{border-top-color:var(--green-100)}
+.gratuito-row{display:flex;align-items:center;justify-content:space-between;background:var(--amber-50);border:1px solid var(--amber-100);border-radius:var(--radius-sm);padding:10px 14px;margin-bottom:16px}
+/* MODAL CRÉDITO */
+.modal-overlay{position:fixed;inset:0;background:rgba(15,23,42,.45);display:flex;align-items:center;justify-content:center;z-index:999;opacity:0;pointer-events:none;transition:opacity .2s}
+.modal-overlay.open{opacity:1;pointer-events:all}
+.modal-box{background:#fff;border-radius:var(--radius-lg);width:100%;max-width:420px;box-shadow:0 24px 64px rgba(0,0,0,.18);overflow:hidden;transform:translateY(16px);transition:transform .25s}
+.modal-overlay.open .modal-box{transform:translateY(0)}
+.modal-hd{display:flex;align-items:center;gap:12px;padding:18px 20px;border-bottom:1px solid var(--gray-200)}
+.modal-hd-icon{width:38px;height:38px;border-radius:var(--radius-sm);background:var(--indigo-100);color:var(--indigo-700);display:flex;align-items:center;justify-content:center;font-size:.95rem;flex-shrink:0}
+.modal-hd-text strong{display:block;font-size:.95rem;font-weight:800;color:var(--gray-900)}
+.modal-hd-text span{font-size:.78rem;color:var(--gray-500)}
+.modal-body{padding:20px}
+.modal-ft{display:flex;gap:10px;justify-content:flex-end;padding:14px 20px;border-top:1px solid var(--gray-200);background:var(--gray-50)}
+.credito-result{display:none;border-radius:var(--radius-sm);padding:12px 14px;margin-top:14px;font-size:.82rem;line-height:1.5}
+.credito-result.ok{display:flex;gap:10px;align-items:flex-start;background:var(--green-50);border:1px solid var(--green-100);color:var(--green-700)}
+.credito-result.err{display:flex;gap:10px;align-items:flex-start;background:#fff1f2;border:1px solid #fecdd3;color:#be123c}
+.credito-result i{flex-shrink:0;margin-top:1px}
+.credito-info{display:flex;flex-direction:column;gap:2px}
+.credito-info strong{font-weight:700}
+.credito-info small{font-size:.75rem;opacity:.8}
+
+/* RUC / SUNAT */
+.ruc-wrap{display:flex;gap:8px;align-items:stretch}
+.ruc-wrap input{flex:1;min-width:0;font-family:'Courier New',monospace;font-size:.95rem;font-weight:700;letter-spacing:2px}
+.ruc-wrap input::placeholder{font-family:'Inter',sans-serif;font-weight:400;letter-spacing:0;font-size:.88rem}
+.btn-sunat{display:flex;align-items:center;gap:7px;padding:0 16px;border-radius:var(--radius-sm);border:1.5px solid #1a56db;background:#1a56db;color:#fff;font-family:inherit;font-size:.8rem;font-weight:700;cursor:pointer;white-space:nowrap;transition:all .2s;flex-shrink:0}
+.btn-sunat:hover:not(:disabled){background:#1648c0;border-color:#1648c0}
+.btn-sunat:disabled{background:var(--gray-200);border-color:var(--gray-300);color:var(--gray-400);cursor:not-allowed}
+.btn-sunat.loading{background:#6366f1;border-color:#6366f1;pointer-events:none}
+.btn-sunat.ok{background:var(--green-500);border-color:var(--green-500)}
+.sunat-msg{margin-top:5px;font-size:.76rem;font-weight:600;min-height:16px}
+.sunat-msg.ok{color:var(--green-700)}
+.sunat-msg.err{color:var(--red-600)}
+
+.av-desc{width:100%;border:1.5px solid var(--gray-200);border-radius:var(--radius-sm);padding:10px 12px;font-family:inherit;font-size:.85rem;color:var(--gray-900);resize:vertical;min-height:72px;background:#fff;transition:border-color .2s,box-shadow .2s;margin-bottom:16px}
+.av-desc:focus{outline:none;border-color:var(--blue-500);box-shadow:0 0 0 3px var(--blue-100)}
+.av-desc::placeholder{color:var(--gray-400)}
+.gratuito-row span{font-size:.82rem;font-weight:600;color:var(--gray-700)}
+
+/* ADD AVISO */
+.btn-add-aviso{width:100%;padding:11px;border:2px dashed #93c5fd;border-radius:var(--radius);background:transparent;color:var(--blue-600);font-family:inherit;font-size:.85rem;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;transition:all .2s}
+.btn-add-aviso:hover{background:var(--blue-50);border-color:var(--blue-500)}
+
+/* NAV BAR */
+.nav-bar{display:flex;justify-content:space-between;align-items:center;padding-top:4px}
+.btn{padding:10px 22px;border-radius:var(--radius-sm);font-family:inherit;font-size:.88rem;font-weight:600;cursor:pointer;border:none;transition:all .2s}
+.btn-primary{background:var(--blue-500);color:#fff}
+.btn-primary:hover{background:var(--blue-600);transform:translateY(-1px);box-shadow:0 4px 12px rgba(37,99,235,.25)}
+.btn-secondary{background:var(--gray-100);color:var(--gray-700);border:1.5px solid var(--gray-300)}
+.btn-secondary:hover{background:var(--gray-200)}
+.btn-success{background:var(--green-500);color:#fff}
+.btn-success:hover{background:var(--green-700)}
+
+/* SUMMARY */
+.sum-block{background:var(--gray-50);border:1px solid var(--gray-200);border-radius:var(--radius);padding:14px 16px;margin-bottom:12px}
+.sum-block-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.sum-block-title{font-size:.78rem;font-weight:700;color:var(--gray-500);text-transform:uppercase;letter-spacing:.6px}
+.btn-edit{font-size:.78rem;font-weight:600;color:var(--blue-500);background:none;border:none;cursor:pointer;padding:0;font-family:inherit}
+.btn-edit:hover{text-decoration:underline}
+.sum-row{display:flex;gap:8px;margin-bottom:5px}
+.sum-row:last-child{margin-bottom:0}
+.sum-lbl{font-size:.8rem;color:var(--gray-500);min-width:130px;flex-shrink:0}
+.sum-val{font-size:.8rem;font-weight:600;color:var(--gray-900)}
+.sum-av-card{background:var(--gray-50);border:1px solid var(--gray-200);border-left:3px solid var(--blue-500);border-radius:var(--radius);padding:12px 14px;margin-bottom:10px}
+.sum-av-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.sum-av-title{font-size:.85rem;font-weight:700;color:var(--gray-900)}
+
+/* ACCEPT */
+.accept-box{background:var(--blue-50);border:1.5px solid var(--blue-100);border-radius:var(--radius);padding:14px 16px;display:flex;gap:12px;align-items:flex-start;margin-bottom:20px}
+.accept-box input[type=checkbox]{width:18px;height:18px;accent-color:var(--blue-500);flex-shrink:0;margin-top:1px;cursor:pointer}
+.accept-box label{font-size:.82rem;color:var(--gray-700);margin:0;font-weight:400;cursor:pointer}
+
+/* STEP PANELS */
+.step-panel{display:none}
+.step-panel.active{display:block}
+
+/* CONFIRMATION */
+.confirm-screen{display:none;text-align:center;padding:40px 24px}
+.confirm-screen.active{display:block}
+.confirm-ring{width:80px;height:80px;border-radius:50%;background:var(--green-100);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:2rem;color:var(--green-500);animation:popIn .4s cubic-bezier(.34,1.56,.64,1) both}
+@keyframes popIn{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.confirm-title{font-size:1.3rem;font-weight:800;color:var(--gray-900);margin-bottom:8px}
+.confirm-sub{font-size:.88rem;color:var(--gray-500);margin-bottom:20px}
+.exp-badge{display:inline-block;background:var(--blue-900);color:#fff;font-size:.9rem;font-weight:700;letter-spacing:.5px;padding:8px 20px;border-radius:var(--radius);margin-bottom:12px}
+.confirm-av-count{background:var(--blue-50);border:1px solid var(--blue-100);border-radius:var(--radius-sm);padding:7px 14px;display:inline-block;margin-bottom:16px;font-size:.82rem;font-weight:600;color:var(--blue-700)}
+.confirm-detail{font-size:.8rem;color:var(--gray-500);line-height:1.6}
+
+/* TOAST */
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(16px);background:var(--gray-900);color:#fff;padding:10px 18px;border-radius:var(--radius);font-size:.82rem;font-weight:500;box-shadow:var(--shadow-lg);opacity:0;transition:all .3s;pointer-events:none;z-index:200;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* NOTA FORMATO */
+.nota-formato{background:var(--blue-50);border:1px solid var(--blue-100);border-radius:var(--radius-sm);padding:10px 14px;display:flex;gap:8px;align-items:center;margin-bottom:16px}
+.nota-formato span{font-size:.8rem;color:var(--gray-700)}
+
+@media(max-width:520px){
+  .form-row{grid-template-columns:1fr}
+  .form-row.trio{grid-template-columns:1fr 1fr}
+  .opt-group{flex-direction:column}
+  .step-label{display:none}
+}
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+  <a class="nav-brand" href="dashboard.html">
+    <img src="images/elperuano_logo.png" alt="El Peruano">
+  </a>
+  <div class="nav-links">
+    <a class="nav-link new active" href="tipo_publicacion.html"><i class="fas fa-plus-circle"></i> Nueva Solicitud</a>
+    <a class="nav-link" href="solicitudes.html">Mis Solicitudes</a>
+    <a class="nav-link" href="#">Administración Usuarios</a>
+    <a class="nav-link" href="#">Mis Datos</a>
+    <a class="nav-link" href="#">Manuales</a>
+  </div>
+  <div class="nav-right">
+    <button class="nav-user">
+      <div class="nav-avatar">AA</div>
+      <span class="nav-uname">aanampa</span>
+      <i class="fas fa-chevron-down"></i>
+    </button>
+    <div class="nav-div"></div>
+    <button class="nav-logout" onclick="window.location='login.html'">
+      <i class="fas fa-sign-out-alt"></i> Salir
+    </button>
+  </div>
+  <button class="nav-hamburger" id="hamburger" onclick="toggleMenu()">
+    <i class="fas fa-bars"></i>
+  </button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a class="mobile-link new active" href="tipo_publicacion.html"><i class="fas fa-plus-circle"></i> Nueva Solicitud</a>
+  <a class="mobile-link" href="solicitudes.html">Mis Solicitudes</a>
+  <a class="mobile-link" href="#">Administración Usuarios</a>
+  <a class="mobile-link" href="#">Mis Datos</a>
+  <a class="mobile-link" href="#">Manuales</a>
+  <div class="mobile-sep"></div>
+  <a class="mobile-link" href="login.html"><i class="fas fa-sign-out-alt"></i> Salir</a>
+</div>
+<div class="pbar-wrap">
+  <div class="pbar-fill" id="progressBar" style="width:33%"></div>
+</div>
+
+<main class="main">
+
+  <!-- STEPPER -->
+  <div class="stepper" id="stepper">
+    <div class="step-item active" id="si-1">
+      <div class="step-circle">1</div>
+      <span class="step-label">Cabecera</span>
+    </div>
+    <div class="step-connector" id="sc-1"></div>
+    <div class="step-item" id="si-2">
+      <div class="step-circle">2</div>
+      <span class="step-label">Avisos</span>
+    </div>
+    <div class="step-connector" id="sc-2"></div>
+    <div class="step-item" id="si-3">
+      <div class="step-circle">3</div>
+      <span class="step-label">Resumen</span>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════
+       PASO 1 — CABECERA
+  ═══════════════════════════════ -->
+  <div class="step-panel active" id="panel-1">
+    <div class="card">
+      <div class="card-hg blue">
+        <h5><i class="fas fa-building" style="margin-right:8px;opacity:.85"></i>Datos de la Solicitud</h5>
+        <p>Información del solicitante, facturación y canal de envío</p>
+      </div>
+      <div class="card-body">
+
+        <!-- AGENCIA -->
+        <div class="agencia-banner">
+          <div class="agencia-banner-left">
+            <div class="agencia-icon"><i class="fas fa-handshake"></i></div>
+            <div class="agencia-text">
+              <strong>¿Eres una agencia?</strong>
+              <small>Determina el formato requerido para todos los avisos</small>
+            </div>
+          </div>
+          <div class="toggle-pill">
+            <button class="active" onclick="setAgencia(false,this)">No</button>
+            <button onclick="setAgencia(true,this)">Sí</button>
+          </div>
+        </div>
+
+        <!-- FORMA DE PAGO -->
+        <div class="sec-div">
+          <div class="sec-icon blue"><i class="fas fa-credit-card"></i></div>
+          <span>Forma de Pago</span>
+        </div>
+        <div class="opt-group" style="margin-bottom:20px" id="grp-pago">
+          <div class="opt-card selected" id="card-contado" onclick="selectOpt(this,'grp-pago')">
+            <div class="oc-check"><i class="fas fa-check"></i></div>
+            <span class="opt-label">Contado</span>
+          </div>
+          <div class="opt-card" id="card-credito" onclick="abrirModalCredito()">
+            <div class="oc-check"><i class="fas fa-check"></i></div>
+            <span class="opt-label">Crédito</span>
+          </div>
+        </div>
+
+        <!-- COMPROBANTE -->
+        <div class="sec-div">
+          <div class="sec-icon blue"><i class="fas fa-receipt"></i></div>
+          <span>Tipo de Comprobante</span>
+        </div>
+        <div class="opt-group" style="margin-bottom:20px" id="grp-comprobante">
+          <div class="opt-card selected" onclick="selectOpt(this,'grp-comprobante');showFactura(true)">
+            <div class="oc-check"><i class="fas fa-check"></i></div>
+            <span class="opt-label">Factura</span>
+          </div>
+          <div class="opt-card" onclick="selectOpt(this,'grp-comprobante');showFactura(false)">
+            <div class="oc-check"><i class="fas fa-check"></i></div>
+            <span class="opt-label">Boleta de Venta</span>
+          </div>
+        </div>
+
+        <!-- DATOS FACTURA -->
+        <div id="sec-factura">
+          <div class="sec-div">
+            <div class="sec-icon indigo"><i class="fas fa-file-invoice"></i></div>
+            <span>Datos de Facturación</span>
+          </div>
+          <div class="fg">
+            <label>RUC <span class="req">*</span></label>
+            <div class="ruc-wrap">
+              <input type="text" id="f-ruc" placeholder="20123456789" maxlength="11" oninput="onRucInput(this)">
+              <button class="btn-sunat" id="btn-sunat" onclick="consultarSunat()" disabled>
+                <i class="fas fa-search" id="sunat-icon"></i>
+                <span id="sunat-label">Consultar SUNAT</span>
+              </button>
+            </div>
+            <div class="sunat-msg" id="sunat-msg"></div>
+          </div>
+          <div class="fg" style="margin-bottom:0">
+            <label>Razón Social <span class="req">*</span></label>
+            <input type="text" id="f-razon" placeholder="Se completará automáticamente" readonly>
+          </div>
+        </div>
+
+        <!-- DATOS BOLETA -->
+        <div id="sec-boleta" style="display:none">
+          <div class="sec-div">
+            <div class="sec-icon indigo"><i class="fas fa-user"></i></div>
+            <span>Tipo de Persona</span>
+          </div>
+          <div class="opt-group" style="margin-bottom:20px" id="grp-persona">
+            <div class="opt-card selected" onclick="selectOpt(this,'grp-persona')">
+              <div class="oc-check"><i class="fas fa-check"></i></div>
+              <span class="opt-label">Natural</span>
+            </div>
+            <div class="opt-card" onclick="selectOpt(this,'grp-persona')">
+              <div class="oc-check"><i class="fas fa-check"></i></div>
+              <span class="opt-label">Jurídica</span>
+            </div>
+            <div class="opt-card" onclick="selectOpt(this,'grp-persona')">
+              <div class="oc-check"><i class="fas fa-check"></i></div>
+              <span class="opt-label">Institución</span>
+            </div>
+          </div>
+          <div class="form-row" style="margin-bottom:0">
+            <div class="fg"><label>DNI / RUC <span class="req">*</span></label><input type="text" placeholder="12345678" maxlength="11"></div>
+            <div class="fg"><label>Nombre / Razón Social <span class="req">*</span></label><input type="text" placeholder="Juan Pérez"></div>
+          </div>
+        </div>
+
+        <!-- DIRECCIÓN FISCAL (siempre visible) -->
+        <div class="sec-div">
+          <div class="sec-icon blue"><i class="fas fa-map-marker-alt"></i></div>
+          <span>Dirección Fiscal</span>
+        </div>
+        <div class="fg">
+          <label>Dirección <span class="req">*</span></label>
+          <input type="text" id="f-dir" placeholder="Av. Ejemplo 123">
+        </div>
+        <div class="form-row trio">
+          <div class="fg">
+            <label>Departamento <span class="req">*</span></label>
+            <select id="f-depto" onchange="loadProvincia()">
+              <option value="">— Seleccione —</option>
+            </select>
+          </div>
+          <div class="fg">
+            <label>Provincia <span class="req">*</span></label>
+            <select id="f-prov" onchange="loadDistrito()" disabled>
+              <option value="">— Seleccione —</option>
+            </select>
+          </div>
+          <div class="fg">
+            <label>Distrito <span class="req">*</span></label>
+            <select id="f-dist" disabled>
+              <option value="">— Seleccione —</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- CONTACTO -->
+        <div class="sec-div">
+          <div class="sec-icon blue"><i class="fas fa-phone"></i></div>
+          <span>Contacto</span>
+        </div>
+        <div class="form-row trio">
+          <div class="fg"><label>Nombre <span class="req">*</span></label><input type="text" id="f-nombre" placeholder="Nombre"></div>
+          <div class="fg"><label>Correo <span class="req">*</span></label><input type="email" id="f-email" placeholder="correo@empresa.com"></div>
+          <div class="fg"><label>Teléfono</label><input type="tel" placeholder="987 654 321"></div>
+        </div>
+
+      </div>
+    </div>
+    <div class="nav-bar">
+      <div></div>
+      <button class="btn btn-primary" onclick="goStep(2)">Continuar <i class="fas fa-arrow-right" style="margin-left:6px"></i></button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════
+       PASO 2 — AVISOS
+  ═══════════════════════════════ -->
+  <div class="step-panel" id="panel-2">
+    <div class="card">
+      <div class="card-hg indigo">
+        <h5><i class="fas fa-newspaper" style="margin-right:8px;opacity:.85"></i>Avisos</h5>
+        <p>Cada aviso tiene sus propios archivos adjuntos</p>
+      </div>
+      <div class="card-body" style="padding-bottom:16px">
+
+        <div class="nota-formato" id="nota-formato">
+          <i class="fas fa-info-circle" style="color:var(--blue-500);flex-shrink:0"></i>
+          <span id="nota-texto">Archivo principal: <strong>WORD o EXCEL</strong> — cliente no agencia</span>
+        </div>
+
+        <div class="avisos-list" id="avisos-list"></div>
+
+        <button class="btn-add-aviso" onclick="addAviso()">
+          <i class="fas fa-plus-circle"></i> Agregar otro aviso
+        </button>
+
+      </div>
+    </div>
+    <div class="nav-bar">
+      <button class="btn btn-secondary" onclick="goStep(1)"><i class="fas fa-arrow-left" style="margin-right:6px"></i> Anterior</button>
+      <button class="btn btn-primary" onclick="goStep(3)">Ver resumen <i class="fas fa-arrow-right" style="margin-left:6px"></i></button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════
+       PASO 3 — RESUMEN
+  ═══════════════════════════════ -->
+  <div class="step-panel" id="panel-3">
+    <div class="card">
+      <div class="card-hg green">
+        <h5><i class="fas fa-clipboard-check" style="margin-right:8px;opacity:.85"></i>Resumen</h5>
+        <p>Revisa tu solicitud antes de enviar</p>
+      </div>
+      <div class="card-body" id="summary-body"></div>
+    </div>
+    <div class="accept-box">
+      <input type="checkbox" id="acceptCheck">
+      <label for="acceptCheck">He revisado la información y confirmo que los datos y archivos son correctos. Entiendo que <strong>no podré modificar la solicitud</strong> una vez enviada.</label>
+    </div>
+    <div class="nav-bar">
+      <button class="btn btn-secondary" onclick="goStep(2)"><i class="fas fa-arrow-left" style="margin-right:6px"></i> Anterior</button>
+      <button class="btn btn-success" onclick="enviar()"><i class="fas fa-paper-plane" style="margin-right:6px"></i> Enviar solicitud</button>
+    </div>
+  </div>
+
+  <!-- CONFIRMACIÓN -->
+  <div class="card confirm-screen" id="confirmScreen">
+    <div class="confirm-ring"><i class="fas fa-check"></i></div>
+    <div class="confirm-title">¡Solicitud enviada!</div>
+    <div class="confirm-sub">Tu solicitud ha sido recibida y está siendo procesada.</div>
+    <div class="exp-badge" id="confirmExp">EXP-2026-00000</div><br>
+    <div class="confirm-av-count" id="confirmCount"></div>
+    <p class="confirm-detail">
+      Recibirás una notificación en tu correo con el estado.<br>
+      Usa tu número de expediente para hacer seguimiento.
+    </p>
+  </div>
+
+</main>
+
+<div class="toast" id="toast">
+  <i class="fas fa-check-circle" style="color:#4ade80"></i>
+  <span id="toast-msg"></span>
+</div>
+
+<script>
+/* ── STATE ── */
+let currentStep = 1;
+let esAgencia   = false;
+let avisoCount  = 0;
+let avisos      = [];
+// {id, gratuito, files:{principal,original,sustento,complementarios[]}}
+
+let comprobanteTipo = 'factura';
+
+/* ── MODAL CRÉDITO ── */
+const clientesCredito = {
+  'CLI-00123': { nombre:'Empresa ABC S.A.C.',       linea:'S/ 50,000.00', estado:'Activa',   vence:'31/12/2026' },
+  'CLI-00456': { nombre:'Grupo XYZ S.A.',           linea:'S/ 120,000.00',estado:'Activa',   vence:'30/06/2026' },
+  'CLI-00789': { nombre:'Inversiones Delta E.I.R.L.',linea:'S/ 25,000.00', estado:'Activa',   vence:'15/09/2026' },
+  'CLI-99001': { nombre:'Comercial Norte S.R.L.',   linea:'S/ 80,000.00', estado:'Suspendida',vence:'01/01/2025' },
+  'CLI-99002': { nombre:'Tech Solutions Peru S.A.C.',linea:'S/ 0.00',      estado:'Inactiva', vence:'—' },
+};
+
+function abrirModalCredito() {
+  document.getElementById('cod-cliente').value = '';
+  document.getElementById('credito-result').className = 'credito-result';
+  document.getElementById('credito-result').innerHTML = '';
+  document.getElementById('btn-verificar').disabled = true;
+  document.getElementById('btn-verificar').className = 'btn-sunat';
+  document.getElementById('verif-icon').className = 'fas fa-shield-alt';
+  document.getElementById('verif-label').textContent = 'Verificar';
+  document.getElementById('btn-confirmar-credito').disabled = true;
+  document.getElementById('modal-credito').classList.add('open');
+  setTimeout(() => document.getElementById('cod-cliente').focus(), 100);
+}
+
+function cancelarCredito() {
+  document.getElementById('modal-credito').classList.remove('open');
+  // Revertir selección a Contado
+  selectOpt(document.getElementById('card-contado'), 'grp-pago');
+}
+
+function verificarCredito() {
+  const cod  = document.getElementById('cod-cliente').value.trim().toUpperCase();
+  const btn  = document.getElementById('btn-verificar');
+  const icon = document.getElementById('verif-icon');
+  const lbl  = document.getElementById('verif-label');
+  const res  = document.getElementById('credito-result');
+
+  btn.className = 'btn-sunat loading';
+  icon.className = 'fas fa-spinner fa-spin';
+  lbl.textContent = 'Verificando…';
+  res.className = 'credito-result';
+  res.innerHTML = '';
+  document.getElementById('btn-confirmar-credito').disabled = true;
+
+  setTimeout(() => {
+    const data = clientesCredito[cod];
+    btn.className = 'btn-sunat';
+    icon.className = 'fas fa-shield-alt';
+    lbl.textContent = 'Verificar';
+
+    if (!data) {
+      res.className = 'credito-result err';
+      res.innerHTML = `<i class="fas fa-times-circle"></i>
+        <div class="credito-info">
+          <strong>Código no encontrado</strong>
+          <small>El código ingresado no existe en el sistema. Verifique e intente nuevamente.</small>
+        </div>`;
+      return;
+    }
+
+    if (data.estado !== 'Activa') {
+      res.className = 'credito-result err';
+      res.innerHTML = `<i class="fas fa-ban"></i>
+        <div class="credito-info">
+          <strong>${data.nombre}</strong>
+          <small>Línea de crédito <strong>${data.estado}</strong> — no autorizado para operar al crédito.</small>
+        </div>`;
+      return;
+    }
+
+    res.className = 'credito-result ok';
+    res.innerHTML = `<i class="fas fa-check-circle"></i>
+      <div class="credito-info">
+        <strong>${data.nombre}</strong>
+        <small>Línea de crédito: <strong>${data.linea}</strong> · Vigente hasta: <strong>${data.vence}</strong></small>
+      </div>`;
+    document.getElementById('btn-confirmar-credito').disabled = false;
+  }, 1100);
+}
+
+function confirmarCredito() {
+  document.getElementById('modal-credito').classList.remove('open');
+  selectOpt(document.getElementById('card-credito'), 'grp-pago');
+  showToast('Crédito verificado y autorizado');
+}
+
+// Cerrar modal al hacer clic en el overlay
+document.addEventListener('click', e => {
+  const overlay = document.getElementById('modal-credito');
+  if (e.target === overlay) cancelarCredito();
+});
+
+/* ── SUNAT ── */
+const sunatDB = {
+  '20131369477': { razon:'EDITORA PERU S.A.',            dir:'Jr. Quilca 431',                     dept:'LIMA',      prov:'Lima',     dist:'Lima' },
+  '20100070970': { razon:'BANCO DE CREDITO DEL PERU',    dir:'Calle Centenario 156',               dept:'LIMA',      prov:'Lima',     dist:'La Molina' },
+  '20100047218': { razon:'TELEFONICA DEL PERU S.A.A.',   dir:'Av. Arequipa 1155',                  dept:'LIMA',      prov:'Lima',     dist:'Santa Anita' },
+  '20419026809': { razon:'SUNAT',                        dir:'Av. Garcilazo de la Vega 1472',      dept:'LIMA',      prov:'Lima',     dist:'Lima' },
+  '20601661641': { razon:'METRO DE LIMA LINEA 2 S.A.',   dir:'Av. Juan de Aliaga 130 - Piso 7',    dept:'LIMA',      prov:'Lima',     dist:'Miraflores' },
+  '20100128056': { razon:'COMPAÑIA PERUANA DE RADIODIFUSION S.A.', dir:'Av. San Felipe 968',       dept:'LIMA',      prov:'Lima',     dist:'Jesús María' },
+  '20515088604': { razon:'SCOTIABANK PERU S.A.A.',       dir:'Av. Dionisio Derteano 102',          dept:'LIMA',      prov:'Lima',     dist:'San Isidro' },
+  '20330554937': { razon:'SUPERMERCADOS PERUANOS S.A.',  dir:'Av. Las Begonias 441',               dept:'LIMA',      prov:'Lima',     dist:'San Isidro' },
+  '20136897527': { razon:'ELECTRONORTE S.A.',            dir:'Av. Pedro Ruiz 1071',                dept:'LAMBAYEQUE','prov':'Chiclayo','dist':'Chiclayo' },
+  '20172569431': { razon:'GOBIERNO REGIONAL AREQUIPA',   dir:'Av. Víctor Andrés Belaunde 145',     dept:'AREQUIPA',  prov:'Arequipa', dist:'Arequipa' },
+};
+
+function onRucInput(inp) {
+  const v = inp.value.replace(/\D/g,'');
+  inp.value = v;
+  const btn = document.getElementById('btn-sunat');
+  btn.disabled = v.length !== 11;
+  if (v.length < 11) {
+    setMsg('','');
+    btn.className = 'btn-sunat';
+    document.getElementById('sunat-icon').className = 'fas fa-search';
+    document.getElementById('sunat-label').textContent = 'Consultar SUNAT';
+    document.getElementById('f-razon').value = '';
+  }
+}
+
+function setMsg(txt, type) {
+  const el = document.getElementById('sunat-msg');
+  el.textContent = txt;
+  el.className = 'sunat-msg' + (type ? ' '+type : '');
+}
+
+function consultarSunat() {
+  const ruc  = document.getElementById('f-ruc').value.trim();
+  const btn  = document.getElementById('btn-sunat');
+  const icon = document.getElementById('sunat-icon');
+  const lbl  = document.getElementById('sunat-label');
+
+  btn.className = 'btn-sunat loading';
+  icon.className = 'fas fa-spinner fa-spin';
+  lbl.textContent = 'Consultando…';
+  setMsg('','');
+
+  setTimeout(() => {
+    const data = sunatDB[ruc];
+    if (data) {
+      document.getElementById('f-razon').value = data.razon;
+      document.getElementById('f-dir').value   = data.dir;
+
+      // Ubigeo
+      const dSel = document.getElementById('f-depto');
+      dSel.value = data.dept;
+      loadProvincia();
+      setTimeout(() => {
+        document.getElementById('f-prov').value = data.prov;
+        loadDistrito();
+        setTimeout(() => {
+          document.getElementById('f-dist').value = data.dist;
+        }, 50);
+      }, 50);
+
+      btn.className = 'btn-sunat ok';
+      icon.className = 'fas fa-check';
+      lbl.textContent = 'Datos obtenidos';
+      setMsg('✓ Datos cargados correctamente desde SUNAT', 'ok');
+    } else {
+      btn.className = 'btn-sunat';
+      icon.className = 'fas fa-search';
+      lbl.textContent = 'Consultar SUNAT';
+      setMsg('RUC no encontrado o no activo en SUNAT. Ingrese los datos manualmente.', 'err');
+      document.getElementById('f-razon').readOnly = false;
+      document.getElementById('f-razon').placeholder = 'Ingrese la razón social';
+    }
+  }, 1200);
+}
+
+/* ── UBIGEO ── */
+const ubigeo = {
+  'AMAZONAS':     { 'Chachapoyas':['Chachapoyas','Asunción','Balsas','Cheto','Chiliquín'], 'Bagua':['Bagua','Aramango','Copallín','El Parco','Imaza'], 'Bongará':['Jumbilla','Corosha','Cuispes','Florida','Jazán'] },
+  'ÁNCASH':       { 'Huaraz':['Huaraz','Cochabamba','Colcabamba','Huanchay','Independencia'], 'Aija':['Aija','Coris','Huacllán','La Merced','Succha'], 'Santa':['Chimbote','Cáceres del Perú','Coishco','Macate','Moro'] },
+  'APURÍMAC':     { 'Abancay':['Abancay','Chacoche','Circa','Curahuasi','Huanipaca'], 'Andahuaylas':['Andahuaylas','Andarapa','Chiara','Huancarama','Kaquiabamba'] },
+  'AREQUIPA':     { 'Arequipa':['Alto Selva Alegre','Arequipa','Cayma','Cerro Colorado','Jacobo Hunter','José Luis Bustamante','La Joya','Mariano Melgar','Miraflores','Mollebaya','Paucarpata','Sachaca','Socabaya','Tiabaya','Uchumayo','Yanahuara'], 'Camaná':['Camaná','José María Quimper','Mariano Nicolás Valcárcel','Mariscal Cáceres','Nicolás de Piérola','Ocoña','Quilca','Samuel Pastor'], 'Caravelí':['Caravelí','Acarí','Atico','Atiquipa','Bella Unión','Cahuacho','Chala','Chaparra','Huanuhuanu','Jaqui','Lomas','Quicacha','Yauca'] },
+  'AYACUCHO':     { 'Huamanga':['Ayacucho','Acocro','Acos Vinchos','Carmen Alto','Chiara','Jesús Nazareno','Lucanas','Ocros','Pacaycasa','Quinua','San José de Ticllas','San Juan Bautista','Santiago de Pischa','Socos','Tambillo','Vinchos'], 'Cangallo':['Cangallo','Chuschi','Los Morochucos','María Parado de Bellido','Paras','Totos'] },
+  'CAJAMARCA':    { 'Cajamarca':['Cajamarca','Asunción','Chetilla','Cospan','Encañada','Jesús','Llacanora','Los Baños del Inca','Magdalena','Namora','San Juan'], 'Jaén':['Jaén','Bellavista','Chontali','Colasay','Huabal','Las Pirias','Pucará','Sallique','San Felipe','San José del Alto','Santa Rosa'] },
+  'CALLAO':       { 'Callao':['Bellavista','Callao','Carmen de La Legua Reynoso','La Perla','La Punta','Mi Perú','Ventanilla'] },
+  'CUSCO':        { 'Cusco':['Ccorca','Cusco','Poroy','San Jerónimo','San Sebastián','Santiago','Saylla','Wanchaq'], 'La Convención':['Echarate','Huayopata','Inkawasi','Kimbiri','Maranura','Megantoni','Ocobamba','Pichari','Quellouno','Santa Ana','Santa Teresa','Vilcabamba','Villa Kintiarina','Villa Virgen'] },
+  'HUANCAVELICA': { 'Huancavelica':['Acobambilla','Acoria','Conayca','Cuenca','Huancavelica','Huando','Izcuchaca','Laria','Manta','Mariscal Cáceres','Moya','Nuevo Occoro','Palca','Pilchaca','Vilca','Yauli'], 'Acobamba':['Acobamba','Andabamba','Anta','Caja','Marcas','Paucará','Pomacocha','Rosario'] },
+  'HUÁNUCO':      { 'Huánuco':['Chinchao','Churubamba','Huánuco','Margos','Quisqui','San Francisco de Cayran','San Pedro de Chaulán','Santa María del Valle','Yarumayo'], 'Leoncio Prado':['Daniel Alomía Robles','Hermilio Valdizán','José Crespo y Castillo','Luyando','Mariano Dámaso Beraún','Pucayacu','Rupa-Rupa'] },
+  'ICA':          { 'Ica':['Ica','La Tinguiña','Los Aquijes','Ocucaje','Pachacutec','Parcona','Pueblo Nuevo','Salas','San José de Los Molinos','San Juan Bautista','Santiago','Subtanjalla','Tate','Yauca del Rosario'], 'Chincha':['Chincha Alta','Alto Larán','Chavin','El Carmen','Grocio Prado','Hualapampa','Lurín Chincha','Pueblo Nuevo','San Juan de Yanac','San Pedro de Huacarpana','Sunampe','Tambo de Mora'] },
+  'JUNÍN':        { 'Huancayo':['Carhuacallanga','Chacapampa','Chicche','Chilca','Chongos Alto','Chupuro','Colca','Cullhuas','El Tambo','Huacrapuquio','Hualhuas','Huancayo','Huancan','Huasicancha','Huayucachi','Ingenio','Pariahuanca','Pilcomayo','Pucará','Quichuay','Quilcas','San Agustín','San Jerónimo de Tunán','Saño','Sapallanga','Sicaya','Santo Domingo de Acobamba','Viques'], 'Satipo':['Coviriali','Llaylla','Mazamari','Pampa Hermosa','Pangoa','Río Negro','Río Tambo','Satipo','Vizcatan del Ene'] },
+  'LA LIBERTAD':  { 'Trujillo':['Trujillo','El Porvenir','Florencia de Mora','Huanchaco','La Esperanza','Laredo','Moche','Poroto','Salaverry','Simbal','Víctor Larco Herrera'], 'Pacasmayo':['Guadalupe','Jequetepeque','Pacasmayo','San Pedro de Lloc','San José'] },
+  'LAMBAYEQUE':   { 'Chiclayo':['Chiclayo','Chongoyape','Eten','Eten Puerto','José Leonardo Ortiz','La Victoria','Lagunas','Monsefú','Nueva Arica','Oyotún','Picsi','Pimentel','Reque','Santa Rosa','Saña','Tumán'], 'Ferreñafe':['Cañaris','Ferreñafe','Incahuasi','Manuel Antonio Mesones Muro','Pitipo','Pueblo Nuevo'], 'Lambayeque':['Chóchope','Íllimo','Jayanca','Lambayeque','Mochumí','Mórrope','Motupe','Olmos','Pacora','Salas','San José','Túcume'] },
+  'LIMA':         { 'Lima':['Ancón','Ate','Barranco','Breña','Carabayllo','Chaclacayo','Chorrillos','Cieneguilla','Comas','El Agustino','Independencia','Jesús María','La Molina','La Victoria','Lima','Lince','Los Olivos','Lurigancho','Lurín','Magdalena del Mar','Magdalena Vieja (Pueblo Libre)','Miraflores','Pachacámac','Pucusana','Punta Hermosa','Punta Negra','Rímac','San Bartolo','San Borja','San Isidro','San Juan de Lurigancho','San Juan de Miraflores','San Luis','San Martín de Porres','San Miguel','Santa Anita','Santa María del Mar','Santa Rosa','Santiago de Surco','Surquillo','Villa El Salvador','Villa María del Triunfo'], 'Barranca':['Barranca','Paramonga','Pativilca','Supe','Supe Puerto'], 'Cañete':['Asia','Calango','Cerro Azul','Chilca','Coayllo','Imperial','Lunahuaná','Mala','Nuevo Imperial','Pacarán','Quilmaná','San Antonio','San Luis','Santa Cruz de Flores','Zúñiga'] },
+  'LORETO':       { 'Maynas':['Alto Nanay','Belén','Fernando Lores','Indiana','Iquitos','Las Amazonas','Mazan','Napo','Punchana','Putumayo','San Juan Bautista','Torres Causana'], 'Alto Amazonas':['Balsapuerto','Cahuapanas','Jeberos','Lagunas','Santa Cruz','Yurimaguas'] },
+  'MADRE DE DIOS':{ 'Tambopata':['Inambari','Las Piedras','Laberinto','Puerto Maldonado','Tambopata'], 'Manu':['Fitzcarrald','Madre de Dios','Manu','Huepetuhe'], 'Tahuamanu':['Iñapari','Iberia','Tahuamanu'] },
+  'MOQUEGUA':     { 'Mariscal Nieto':['Carumas','Cuchumbaya','Moquegua','Samegua','San Cristóbal','Torata'], 'Ilo':['El Algarrobal','Ilo','Pacocha'], 'General Sánchez Cerro':['Coalaque','Chojata','Ichuña','La Capilla','Lloque','Matalaque','Omate','Puquina','Quinistaquillas','Ubinas','Yunga'] },
+  'PASCO':        { 'Pasco':['Huachón','Huariaca','Huayllay','Ninacaca','Pallanchacra','Paucartambo','San Francisco de Asís de Yarusyacán','Santa Ana de Tusi','Simón Bolívar','Ticlacayán','Tinyahuarco','Vicco','Yanacancha'], 'Daniel Alcides Carrión':['Chacayán','Goyllarisquizga','Paucar','San Pedro de Pillao','Santa Ana de Tusi','Tapuc','Vilcabamba'] },
+  'PIURA':        { 'Piura':['Castilla','Catacaos','Cura Morí','El Tallán','La Arena','La Unión','Las Lomas','Piura','Tambo Grande','Veintiseis de Octubre'], 'Sullana':['Bellavista','Ignacio Escudero','Lancones','Marcavelica','Miguel Checa','Querecotillo','Salitral','Sullana'], 'Talara':['El Alto','La Brea','Lobitos','Los Órganos','Mancora','Pariñas'] },
+  'PUNO':         { 'Puno':['Acora','Amantaní','Atuncolla','Capachica','Chucuito','Coata','Huata','Mañazo','Paucarcolla','Pichacani','Platería','Puno','San Antonio','Tiquillaca','Vilque'], 'Juliaca (San Román)':['Cabanillas','Cabana','Juliaca','San Miguel'] },
+  'SAN MARTÍN':   { 'San Martín':['Alberto Leveau','Cacatachi','Chazuta','Chipurana','El Porvenir','Huimbayoc','Juan Guerra','La Banda de Shilcayo','Morales','Papaplaya','San Antonio','Sauce','Shapaja','Tarapoto'], 'Moyobamba':['Calzada','Habana','Jepelacio','Moyobamba','Soritor','Yantalo'] },
+  'TACNA':        { 'Tacna':['Alto de la Alianza','Calana','Ciudad Nueva','Inclán','Pachia','Palca','Pocollay','Sama','Coronel Gregorio Albarracín Lanchipa','Tacna'], 'Tarata':['Estique','Estique-Pampa','Sitajara','Susapaya','Tarata','Tarucachi','Ticaco'], 'Candarave':['Cairani','Camilaca','Candarave','Curibaya','Huanuara','Quilahuani'] },
+  'TUMBES':       { 'Tumbes':['Corrales','La Cruz','Pampas de Hospital','San Jacinto','San Juan de la Virgen','Tumbes'], 'Contralmirante Villar':['Casitas','Zorritos'], 'Zarumilla':['Aguas Verdes','La Palma','Matapalo','Zarumilla'] },
+  'UCAYALI':      { 'Coronel Portillo':['Callería','Campo Verde','Iparía','Masisea','Nueva Requena','Yarinacocha'], 'Atalaya':['Raimondi','Raymondi','Sepahua','Tahuania','Yurúa'], 'Padre Abad':['Alexander Von Humboldt','Huipoca','Irazola','Padre Abad'] }
+};
+
+function initUbigeo() {
+  const sel = document.getElementById('f-depto');
+  Object.keys(ubigeo).sort().forEach(d => {
+    const o = document.createElement('option');
+    o.value = o.textContent = d;
+    sel.appendChild(o);
+  });
+}
+
+function loadProvincia() {
+  const dept = document.getElementById('f-depto').value;
+  const pSel = document.getElementById('f-prov');
+  const dSel = document.getElementById('f-dist');
+  pSel.innerHTML = '<option value="">— Seleccione —</option>';
+  dSel.innerHTML = '<option value="">— Seleccione —</option>';
+  dSel.disabled = true;
+  if (!dept) { pSel.disabled = true; return; }
+  Object.keys(ubigeo[dept]).sort().forEach(p => {
+    const o = document.createElement('option');
+    o.value = o.textContent = p;
+    pSel.appendChild(o);
+  });
+  pSel.disabled = false;
+}
+
+function loadDistrito() {
+  const dept = document.getElementById('f-depto').value;
+  const prov = document.getElementById('f-prov').value;
+  const dSel = document.getElementById('f-dist');
+  dSel.innerHTML = '<option value="">— Seleccione —</option>';
+  if (!dept || !prov) { dSel.disabled = true; return; }
+  (ubigeo[dept][prov] || []).sort().forEach(d => {
+    const o = document.createElement('option');
+    o.value = o.textContent = d;
+    dSel.appendChild(o);
+  });
+  dSel.disabled = false;
+}
+
+/* ── MOBILE MENU ── */
+function toggleMenu() {
+  const m = document.getElementById('mobileMenu');
+  m.classList.toggle('open');
+}
+document.addEventListener('click', e => {
+  const m = document.getElementById('mobileMenu');
+  const h = document.getElementById('hamburger');
+  if (m.classList.contains('open') && !m.contains(e.target) && !h.contains(e.target)) {
+    m.classList.remove('open');
+  }
+});
+
+/* ── INIT ── */
+document.addEventListener('DOMContentLoaded', () => { initUbigeo(); addAviso(); });
+
+/* ── NAVIGATION ── */
+function goStep(n) {
+  document.getElementById('panel-' + currentStep).classList.remove('active');
+  currentStep = n;
+  document.getElementById('panel-' + n).classList.add('active');
+  updateStepper(n);
+  document.getElementById('progressBar').style.width = (n / 3 * 100) + '%';
+  if (n === 3) buildSummary();
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+function updateStepper(step) {
+  for (let i = 1; i <= 3; i++) {
+    const si = document.getElementById('si-' + i);
+    si.classList.remove('active','done');
+    const c = si.querySelector('.step-circle');
+    if (i < step)      { si.classList.add('done');   c.innerHTML = '<i class="fas fa-check"></i>'; }
+    else if (i === step){ si.classList.add('active'); c.innerHTML = i; }
+    else                { c.innerHTML = i; }
+  }
+  document.getElementById('sc-1').classList.toggle('filled', step > 1);
+  document.getElementById('sc-2').classList.toggle('filled', step > 2);
+}
+
+/* ── CABECERA ── */
+function setAgencia(val, btn) {
+  esAgencia = val;
+  btn.parentElement.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('nota-texto').innerHTML = val
+    ? 'Archivo principal: <strong>PDF</strong> — agencia'
+    : 'Archivo principal: <strong>WORD o EXCEL</strong> — cliente no agencia';
+  document.querySelectorAll('.uz-principal input[type=file]').forEach(inp => {
+    inp.accept = val ? '.pdf' : '.doc,.docx,.xls,.xlsx';
+    inp.closest('.uz').querySelector('.uz-hint').textContent = val ? 'PDF · máx. 25 MB' : 'WORD, EXCEL · máx. 25 MB';
+  });
+}
+
+function showFactura(isFact) {
+  comprobanteTipo = isFact ? 'factura' : 'boleta';
+  document.getElementById('sec-factura').style.display = isFact ? '' : 'none';
+  document.getElementById('sec-boleta').style.display  = isFact ? 'none' : '';
+}
+
+function selectOpt(el, grpId) {
+  document.getElementById(grpId).querySelectorAll('.opt-card').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+/* ── AVISOS ── */
+function addAviso() {
+  avisoCount++;
+  const id = avisoCount;
+  avisos.push({id, desc:'', gratuito: false, files:{principal:null,original:null,sustento:null,complementarios:[]}});
+
+  // Collapse all open cards
+  document.querySelectorAll('.av-card.expanded').forEach(c => c.classList.remove('expanded'));
+
+  const accept = esAgencia ? '.pdf' : '.doc,.docx,.xls,.xlsx';
+  const hint   = esAgencia ? 'PDF · máx. 25 MB' : 'WORD, EXCEL · máx. 25 MB';
+
+  const card = document.createElement('div');
+  card.className = 'av-card expanded';
+  card.id = 'av-card-' + id;
+  card.innerHTML = `
+    <div class="av-head" onclick="toggleAviso(${id})">
+      <div class="av-num">${id}</div>
+      <span class="av-title">Aviso ${id}</span>
+      <span class="av-badge" id="av-badge-${id}">Pendiente</span>
+      <div class="av-actions">
+        <button class="btn-del" id="av-del-${id}" onclick="deleteAviso(event,${id})" title="Eliminar aviso">
+          <i class="fas fa-trash-alt"></i>
+        </button>
+        <i class="fas fa-chevron-down av-chevron"></i>
+      </div>
+    </div>
+    <div class="av-body">
+
+      <div class="gratuito-row">
+        <span><i class="fas fa-tag" style="margin-right:6px;color:var(--amber-600)"></i>¿Es un aviso gratuito?</span>
+        <div class="toggle-pill">
+          <button class="active" onclick="setGratuito(${id},false,this)">No</button>
+          <button onclick="setGratuito(${id},true,this)">Sí</button>
+        </div>
+      </div>
+
+      <div class="sec-div" style="margin-top:0">
+        <div class="sec-icon blue"><i class="fas fa-align-left"></i></div>
+        <span>Descripción <span style="font-size:.72rem;font-weight:400;color:var(--gray-400)">(opcional)</span></span>
+      </div>
+      <textarea class="av-desc" id="av-desc-${id}" placeholder="Ingrese una descripción o referencia para este aviso…" rows="3" oninput="saveDesc(${id},this.value)"></textarea>
+
+      <div class="sec-div" style="margin-top:0">
+        <div class="sec-icon indigo"><i class="fas fa-file-word"></i></div>
+        <span>Archivo Principal <span style="color:var(--red-600)">*</span></span>
+      </div>
+      <div class="uz uz-principal" id="uz-p-${id}">
+        <input type="file" accept="${accept}" onchange="handleFile(this,${id},'principal')">
+        <div class="uz-icon"><i class="fas fa-file-upload"></i></div>
+        <div class="uz-label">Seleccionar o arrastrar archivo</div>
+        <div class="uz-hint">${hint}</div>
+      </div>
+
+      <div class="sec-div">
+        <div class="sec-icon blue"><i class="fas fa-file-pdf"></i></div>
+        <span>Aviso Original <span style="color:var(--red-600)">*</span></span>
+      </div>
+      <div class="uz" id="uz-o-${id}">
+        <input type="file" accept=".pdf,.jpg,.jpeg" onchange="handleFile(this,${id},'original')">
+        <div class="uz-icon"><i class="fas fa-file-image"></i></div>
+        <div class="uz-label">Seleccionar o arrastrar archivo</div>
+        <div class="uz-hint">PDF, JPG · máx. 25 MB</div>
+      </div>
+
+      <div id="sec-sustento-${id}" style="display:none">
+        <div class="sec-div">
+          <div class="sec-icon amber"><i class="fas fa-envelope-open-text"></i></div>
+          <span>Documento de Sustento <span style="color:var(--red-600)">*</span></span>
+        </div>
+        <div class="uz" id="uz-s-${id}">
+          <input type="file" accept=".pdf,.jpg,.jpeg" onchange="handleFile(this,${id},'sustento')">
+          <div class="uz-icon"><i class="fas fa-envelope"></i></div>
+          <div class="uz-label">Carta u Oficio con N°, año y sigla</div>
+          <div class="uz-hint">PDF, JPG · máx. 25 MB</div>
+        </div>
+      </div>
+
+      <div class="sec-div">
+        <div class="sec-icon green"><i class="fas fa-paperclip"></i></div>
+        <span>Archivos Complementarios <span style="font-size:.72rem;font-weight:400;color:var(--gray-400)">(opcional)</span></span>
+      </div>
+      <div class="uz" id="uz-c-${id}" style="margin-bottom:0">
+        <input type="file" multiple onchange="handleFile(this,${id},'complementarios')">
+        <div class="uz-icon"><i class="fas fa-paperclip"></i></div>
+        <div class="uz-label">Adjuntar archivos adicionales</div>
+        <div class="uz-hint">Cualquier formato · máx. 25 MB c/u</div>
+      </div>
+
+    </div>`;
+
+  document.getElementById('avisos-list').appendChild(card);
+  refreshDelButtons();
+}
+
+function saveDesc(id, val) {
+  const av = avisos.find(a => a.id === id);
+  if (av) av.desc = val;
+}
+
+function deleteAviso(evt, id) {
+  evt.stopPropagation();
+  if (avisos.length <= 1) return;
+  avisos = avisos.filter(a => a.id !== id);
+  document.getElementById('av-card-' + id).remove();
+  refreshDelButtons();
+  showToast('Aviso eliminado');
+}
+
+function toggleAviso(id) {
+  document.getElementById('av-card-' + id).classList.toggle('expanded');
+}
+
+function refreshDelButtons() {
+  document.querySelectorAll('.btn-del').forEach(b => { b.disabled = avisos.length <= 1; });
+}
+
+function setGratuito(id, val, btn) {
+  const av = avisos.find(a => a.id === id);
+  if (av) av.gratuito = val;
+  btn.parentElement.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('sec-sustento-' + id).style.display = val ? '' : 'none';
+  checkComplete(id);
+}
+
+function handleFile(input, id, field) {
+  const av = avisos.find(a => a.id === id);
+  if (!av) return;
+  if (field === 'complementarios') {
+    av.files.complementarios = Array.from(input.files).map(f => f.name);
+  } else {
+    av.files[field] = input.files[0]?.name || null;
+  }
+  const uz = input.closest('.uz');
+  if (input.files.length > 0) {
+    uz.classList.add('has-file');
+    uz.querySelector('.uz-label').textContent = field === 'complementarios'
+      ? input.files.length + ' archivo(s) seleccionado(s)'
+      : input.files[0].name;
+    uz.querySelector('.uz-hint').textContent = field === 'complementarios'
+      ? Array.from(input.files).map(f => f.name).join(', ').substring(0, 55) + (input.files.length > 1 ? '…' : '')
+      : fmtBytes(input.files[0].size);
+  } else {
+    uz.classList.remove('has-file');
+  }
+  checkComplete(id);
+}
+
+function checkComplete(id) {
+  const av = avisos.find(a => a.id === id);
+  if (!av) return;
+  const ok = av.files.principal && av.files.original && (!av.gratuito || av.files.sustento);
+  const card  = document.getElementById('av-card-' + id);
+  const badge = document.getElementById('av-badge-' + id);
+  if (ok) {
+    card.classList.add('complete');
+    badge.textContent = 'Completo';
+    setTimeout(() => card.classList.remove('expanded'), 700);
+  } else {
+    card.classList.remove('complete');
+    badge.textContent = 'Pendiente';
+  }
+}
+
+function fmtBytes(b) {
+  if (b < 1024) return b + ' B';
+  if (b < 1048576) return (b/1024).toFixed(1) + ' KB';
+  return (b/1048576).toFixed(1) + ' MB';
+}
+
+/* ── SUMMARY ── */
+function buildSummary() {
+  const agLbl   = esAgencia ? 'Sí' : 'No';
+  const compLbl = comprobanteTipo === 'factura' ? 'Factura' : 'Boleta de Venta';
+  const ruc     = document.getElementById('f-ruc')?.value   || '—';
+  const razon   = document.getElementById('f-razon')?.value || '—';
+
+  let html = `
+    <div class="sum-block">
+      <div class="sum-block-hd">
+        <span class="sum-block-title">Cabecera</span>
+        <button class="btn-edit" onclick="goStep(1)">Editar</button>
+      </div>
+      <div class="sum-row"><span class="sum-lbl">Agencia</span><span class="sum-val">${agLbl}</span></div>
+      <div class="sum-row"><span class="sum-lbl">Comprobante</span><span class="sum-val">${compLbl}</span></div>
+      ${comprobanteTipo==='factura'?`<div class="sum-row"><span class="sum-lbl">RUC</span><span class="sum-val">${ruc}</span></div>
+      <div class="sum-row"><span class="sum-lbl">Razón Social</span><span class="sum-val">${razon}</span></div>`:''}
+    </div>
+    <div class="sec-div" style="margin-top:20px">
+      <div class="sec-icon indigo"><i class="fas fa-newspaper"></i></div>
+      <span>Avisos (${avisos.length})</span>
+    </div>`;
+
+  avisos.forEach((av, i) => {
+    const miss = (s) => `<span style="color:var(--red-600);font-weight:600">${s}</span>`;
+    const cc   = av.files.complementarios?.length || 0;
+    html += `
+      <div class="sum-av-card">
+        <div class="sum-av-hd">
+          <span class="sum-av-title">Aviso ${i+1}</span>
+          <button class="btn-edit" onclick="goStepExpand(2,${av.id})">Editar</button>
+        </div>
+        ${av.desc?`<div class="sum-row"><span class="sum-lbl">Descripción</span><span class="sum-val">${av.desc}</span></div>`:''}
+        <div class="sum-row"><span class="sum-lbl">Gratuito</span><span class="sum-val">${av.gratuito?'Sí':'No'}</span></div>
+        <div class="sum-row"><span class="sum-lbl">Arch. principal</span><span class="sum-val">${av.files.principal||miss('Sin adjuntar')}</span></div>
+        <div class="sum-row"><span class="sum-lbl">Aviso original</span><span class="sum-val">${av.files.original||miss('Sin adjuntar')}</span></div>
+        ${av.gratuito?`<div class="sum-row"><span class="sum-lbl">Sustento</span><span class="sum-val">${av.files.sustento||miss('Sin adjuntar')}</span></div>`:''}
+        <div class="sum-row"><span class="sum-lbl">Complementarios</span><span class="sum-val">${cc>0?cc+' archivo(s)':'—'}</span></div>
+      </div>`;
+  });
+
+  document.getElementById('summary-body').innerHTML = html;
+}
+
+function goStepExpand(step, avisoId) {
+  goStep(step);
+  document.querySelectorAll('.av-card').forEach(c => c.classList.remove('expanded'));
+  const t = document.getElementById('av-card-' + avisoId);
+  if (t) { t.classList.add('expanded'); t.scrollIntoView({behavior:'smooth',block:'center'}); }
+}
+
+/* ── ENVIAR ── */
+function enviar() {
+  if (!document.getElementById('acceptCheck').checked) {
+    showToast('Debes aceptar los términos para continuar'); return;
+  }
+  let missing = avisos.some(av => !av.files.principal || !av.files.original || (av.gratuito && !av.files.sustento));
+  if (missing) { showToast('Hay avisos con archivos requeridos pendientes'); return; }
+
+  document.querySelectorAll('.step-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('progressBar').style.width = '100%';
+  const exp = 'EXP-2026-' + String(Math.floor(Math.random()*90000)+10000);
+  document.getElementById('confirmExp').textContent = exp;
+  document.getElementById('confirmCount').textContent =
+    avisos.length + ' aviso' + (avisos.length>1?'s':'') + ' registrado' + (avisos.length>1?'s':'');
+  document.getElementById('confirmScreen').classList.add('active');
+  for (let i=1;i<=3;i++){
+    const si=document.getElementById('si-'+i);
+    si.classList.remove('active');si.classList.add('done');
+    si.querySelector('.step-circle').innerHTML='<i class="fas fa-check"></i>';
+  }
+  document.getElementById('sc-1').classList.add('filled');
+  document.getElementById('sc-2').classList.add('filled');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ── TOAST ── */
+let toastTimer;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  document.getElementById('toast-msg').textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+}
+</script>
+
+<!-- MODAL CRÉDITO -->
+<div class="modal-overlay" id="modal-credito">
+  <div class="modal-box">
+    <div class="modal-hd">
+      <div class="modal-hd-icon"><i class="fas fa-id-card"></i></div>
+      <div class="modal-hd-text">
+        <strong>Verificación de Crédito</strong>
+        <span>Ingrese su código para validar la línea de crédito</span>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div class="fg">
+        <label>Código de Cliente <span class="req">*</span></label>
+        <div class="ruc-wrap">
+          <input type="text" id="cod-cliente" placeholder="Ej. CLI-00123" autocomplete="off"
+                 oninput="document.getElementById('btn-verificar').disabled=!this.value.trim()"
+                 onkeydown="if(event.key==='Enter')verificarCredito()">
+          <button class="btn-sunat" id="btn-verificar" onclick="verificarCredito()" disabled>
+            <i class="fas fa-shield-alt" id="verif-icon"></i>
+            <span id="verif-label">Verificar</span>
+          </button>
+        </div>
+      </div>
+      <div class="credito-result" id="credito-result"></div>
+    </div>
+    <div class="modal-ft">
+      <button class="btn btn-secondary" onclick="cancelarCredito()">Cancelar</button>
+      <button class="btn btn-primary" id="btn-confirmar-credito" onclick="confirmarCredito()" disabled>
+        <i class="fas fa-check" style="margin-right:6px"></i>Confirmar Crédito
+      </button>
+    </div>
+  </div>
+</div>
+</body>
+</html>

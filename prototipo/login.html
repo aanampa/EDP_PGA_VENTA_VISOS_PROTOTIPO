@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Iniciar Sesión — Editora Perú</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;font-family:'Inter',system-ui,sans-serif;font-size:15px}
+
+/* ── LAYOUT ── */
+.layout{display:flex;min-height:100vh}
+
+/* ── PANEL IZQUIERDO ── */
+.panel-left{
+  width:50%;flex-shrink:0;
+  background:#1b2540;
+  padding:56px 48px;
+  display:flex;flex-direction:column;justify-content:center;
+}
+.left-title{
+  font-size:1.55rem;font-weight:800;
+  color:#fff;line-height:1.3;
+  margin-bottom:10px;
+}
+.left-sub{
+  font-size:.85rem;color:rgba(255,255,255,.5);
+  margin-bottom:40px;line-height:1.5;
+}
+.feature-list{display:flex;flex-direction:column;gap:10px}
+.feature-card{
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:10px;
+  padding:14px 18px;
+  display:flex;align-items:center;gap:14px;
+  transition:background .2s;
+  cursor:default;
+}
+.feature-card:hover{background:rgba(255,255,255,.10)}
+.feature-icon{
+  width:32px;height:32px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  color:#c8102e;font-size:.95rem;
+}
+.feature-text{font-size:.85rem;font-weight:500;color:rgba(255,255,255,.85)}
+
+/* ── PANEL DERECHO ── */
+.panel-right{
+  flex:1;
+  background:#f0f2f8;
+  display:flex;align-items:center;justify-content:center;
+  padding:40px 32px;
+}
+.login-box{width:100%;max-width:400px}
+
+/* LOGO */
+.logo-wrap{margin-bottom:28px}
+.logo-img{display:block;max-width:220px;height:auto}
+.logo-founded{
+  font-size:.62rem;font-weight:500;
+  color:#94a3b8;letter-spacing:.8px;
+  text-transform:uppercase;
+  border-top:1px solid #e2e8f0;
+  padding-top:6px;margin-top:8px;
+}
+
+/* FORM HEADER */
+.form-title{font-size:1.4rem;font-weight:800;color:#0f172a;margin-bottom:4px}
+.form-sub{font-size:.82rem;color:#64748b;margin-bottom:28px}
+
+/* INPUT GROUPS */
+.field-group{margin-bottom:18px}
+.field-label{display:block;font-size:.82rem;font-weight:600;color:#334155;margin-bottom:6px}
+.input-wrap{
+  position:relative;display:flex;align-items:center;
+  background:#e8ecf5;
+  border:1.5px solid transparent;
+  border-radius:8px;
+  transition:all .2s;
+}
+.input-wrap:focus-within{
+  border-color:#2563eb;
+  background:#fff;
+  box-shadow:0 0 0 3px rgba(37,99,235,.12);
+}
+.input-prefix{
+  padding:0 12px;
+  color:#94a3b8;font-size:.88rem;
+  display:flex;align-items:center;
+  pointer-events:none;flex-shrink:0;
+}
+.input-wrap input{
+  flex:1;border:none;background:transparent;
+  padding:10px 12px 10px 0;
+  font-family:inherit;font-size:.9rem;
+  color:#0f172a;outline:none;
+  min-width:0;
+}
+.input-wrap input::placeholder{color:#94a3b8}
+.input-suffix{
+  padding:0 12px;
+  color:#94a3b8;font-size:.88rem;
+  display:flex;align-items:center;
+  cursor:pointer;flex-shrink:0;
+  transition:color .2s;
+}
+.input-suffix:hover{color:#475569}
+
+/* CAPTCHA */
+.captcha-label{font-size:.82rem;font-weight:600;color:#334155;margin-bottom:6px;display:block}
+.captcha-row{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.captcha-img-wrap{flex-shrink:0;cursor:pointer;border-radius:6px;overflow:hidden}
+#captchaCanvas{display:block;width:130px;height:46px}
+.captcha-input-wrap{
+  flex:1;
+  background:#e8ecf5;
+  border:1.5px solid transparent;
+  border-radius:8px;
+  display:flex;align-items:center;
+  transition:all .2s;
+}
+.captcha-input-wrap:focus-within{
+  border-color:#2563eb;background:#fff;
+  box-shadow:0 0 0 3px rgba(37,99,235,.12);
+}
+.captcha-input-wrap input{
+  flex:1;border:none;background:transparent;
+  padding:10px 12px;
+  font-family:'Courier New',monospace;font-size:.95rem;font-weight:700;
+  color:#0f172a;outline:none;
+  letter-spacing:3px;text-transform:uppercase;
+}
+.captcha-input-wrap input::placeholder{letter-spacing:0;font-family:'Inter',sans-serif;font-weight:400;color:#94a3b8}
+.captcha-refresh{
+  display:flex;align-items:center;gap:4px;
+  color:#2563eb;font-size:.78rem;font-weight:600;
+  cursor:pointer;flex-shrink:0;padding:4px 2px;
+  white-space:nowrap;transition:color .2s;
+}
+.captcha-refresh:hover{color:#1d4ed8}
+.captcha-refresh i{font-size:.82rem}
+.captcha-hint{font-size:.72rem;color:#94a3b8;line-height:1.4}
+
+/* BUTTON */
+.btn-ingresar{
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  width:100%;padding:13px;
+  background:#c8102e;
+  color:#fff;border:none;border-radius:8px;
+  font-family:inherit;font-size:.95rem;font-weight:700;
+  cursor:pointer;
+  margin-top:24px;margin-bottom:14px;
+  transition:all .2s;
+  letter-spacing:.3px;
+}
+.btn-ingresar:hover{background:#a30d26;transform:translateY(-1px);box-shadow:0 6px 16px rgba(200,16,46,.3)}
+.btn-ingresar:active{transform:translateY(0)}
+
+/* FOOTER */
+.login-footer{
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  font-size:.76rem;color:#94a3b8;
+}
+.login-footer i{font-size:.8rem}
+
+/* ERROR */
+.error-msg{
+  display:none;
+  background:#fff1f2;border:1px solid #fecdd3;
+  border-radius:8px;padding:10px 14px;
+  margin-bottom:16px;
+  font-size:.82rem;color:#be123c;
+  display:none;align-items:center;gap:8px;
+}
+.error-msg.show{display:flex}
+
+/* RESPONSIVE */
+@media(max-width:720px){
+  .panel-left{display:none}
+  .panel-right{padding:32px 20px}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+
+  <!-- ══════════════════════════════
+       PANEL IZQUIERDO
+  ══════════════════════════════ -->
+  <div class="panel-left">
+    <div class="left-title">Sistema de Administración de Contenidos</div>
+    <div class="left-sub">Panel de gestión editorial para el diario digital Editora Perú</div>
+    <div class="feature-list">
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-newspaper"></i></div>
+        <span class="feature-text">Gestión de artículos y suplementos</span>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-images"></i></div>
+        <span class="feature-text">Carga y administración de fotografías</span>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-link"></i></div>
+        <span class="feature-text">Administración de enlaces</span>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+        <span class="feature-text">Autenticación de usuarios</span>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-history"></i></div>
+        <span class="feature-text">Auditoría y actividad del sistema</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════
+       PANEL DERECHO
+  ══════════════════════════════ -->
+  <div class="panel-right">
+    <div class="login-box">
+
+      <!-- LOGO -->
+      <div class="logo-wrap">
+        <img src="images/elperuano_logo.png" alt="El Peruano" class="logo-img">
+        <div class="logo-founded">Fundado el 22 de octubre de 1825 por el Libertador Simón Bolívar</div>
+      </div>
+
+      <div class="form-title">Iniciar Sesión</div>
+      <div class="form-sub">Acceso al panel de administración</div>
+
+      <!-- ERROR -->
+      <div class="error-msg" id="errorMsg">
+        <i class="fas fa-exclamation-circle"></i>
+        <span id="errorText">Usuario, contraseña o código incorrecto.</span>
+      </div>
+
+      <!-- USUARIO -->
+      <div class="field-group">
+        <label class="field-label">Usuario</label>
+        <div class="input-wrap">
+          <span class="input-prefix"><i class="fas fa-user"></i></span>
+          <input type="text" id="usuario" placeholder="Ingrese su usuario" autocomplete="username">
+        </div>
+      </div>
+
+      <!-- CONTRASEÑA -->
+      <div class="field-group">
+        <label class="field-label">Contraseña</label>
+        <div class="input-wrap">
+          <span class="input-prefix"><i class="fas fa-lock"></i></span>
+          <input type="password" id="password" placeholder="Ingrese su contraseña" autocomplete="current-password">
+          <span class="input-suffix" onclick="togglePassword()" id="eyeBtn" title="Mostrar/ocultar contraseña">
+            <i class="fas fa-eye" id="eyeIcon"></i>
+          </span>
+        </div>
+      </div>
+
+      <!-- CAPTCHA -->
+      <div class="field-group">
+        <label class="captcha-label">Código de verificación</label>
+        <div class="captcha-row">
+          <div class="captcha-img-wrap" onclick="refreshCaptcha()" title="Clic para cambiar el código">
+            <canvas id="captchaCanvas" width="130" height="46"></canvas>
+          </div>
+          <div class="captcha-input-wrap">
+            <input type="text" id="captchaInput" placeholder="Ingrese el código" maxlength="5" spellcheck="false" autocomplete="off">
+          </div>
+          <span class="captcha-refresh" onclick="refreshCaptcha()">
+            <i class="fas fa-redo-alt"></i> Cambiar
+          </span>
+        </div>
+        <div class="captcha-hint">Ingrese los 5 caracteres de la imagen. Haz clic en la imagen para cambiarla.</div>
+      </div>
+
+      <!-- BOTÓN -->
+      <button class="btn-ingresar" onclick="login()">
+        Ingresar <i class="fas fa-arrow-right"></i>
+      </button>
+
+      <!-- FOOTER -->
+      <div class="login-footer">
+        <i class="fas fa-lock"></i>
+        Acceso restringido a personal autorizado
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<script>
+/* ── CAPTCHA ── */
+let captchaCode = '';
+
+function refreshCaptcha() {
+  const canvas = document.getElementById('captchaCanvas');
+  const ctx    = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  const chars  = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let code = '';
+  for (let i = 0; i < 5; i++) code += chars[Math.floor(Math.random() * chars.length)];
+  captchaCode = code;
+
+  // Background
+  ctx.fillStyle = '#1a2035';
+  ctx.fillRect(0, 0, W, H);
+
+  // Grid dots (noise)
+  for (let x = 0; x < W; x += 8) {
+    for (let y = 0; y < H; y += 8) {
+      if (Math.random() > .7) {
+        ctx.fillStyle = `rgba(255,255,255,${(Math.random()*.12).toFixed(2)})`;
+        ctx.fillRect(x, y, 1, 1);
+      }
+    }
+  }
+
+  // Noise lines
+  for (let i = 0; i < 4; i++) {
+    const colors = ['rgba(255,80,80,.35)','rgba(80,200,255,.35)','rgba(255,220,80,.3)','rgba(120,255,120,.3)'];
+    ctx.strokeStyle = colors[i % colors.length];
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.moveTo(Math.random() * W, Math.random() * H);
+    ctx.bezierCurveTo(
+      Math.random()*W, Math.random()*H,
+      Math.random()*W, Math.random()*H,
+      Math.random()*W, Math.random()*H
+    );
+    ctx.stroke();
+  }
+
+  // Characters
+  const palette = ['#ff5555','#ffdd33','#55ff55','#55ddff','#ff88ff','#ffffff','#ffaa44'];
+  const startX  = 12;
+  const stepX   = (W - startX * 2) / 5;
+  code.split('').forEach((ch, i) => {
+    ctx.save();
+    const cx = startX + stepX * i + stepX / 2;
+    const cy = H / 2 + 5;
+    ctx.translate(cx, cy);
+    ctx.rotate((Math.random() - .5) * .5);
+    ctx.fillStyle = palette[Math.floor(Math.random() * palette.length)];
+    const size = 18 + Math.floor(Math.random() * 5);
+    ctx.font = `bold ${size}px "Courier New", monospace`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    // Light shadow for depth
+    ctx.shadowColor = 'rgba(0,0,0,.6)';
+    ctx.shadowBlur  = 3;
+    ctx.fillText(ch, 0, 0);
+    ctx.restore();
+  });
+
+  document.getElementById('captchaInput').value = '';
+}
+
+/* ── PASSWORD TOGGLE ── */
+function togglePassword() {
+  const inp  = document.getElementById('password');
+  const icon = document.getElementById('eyeIcon');
+  if (inp.type === 'password') {
+    inp.type = 'text';
+    icon.className = 'fas fa-eye-slash';
+  } else {
+    inp.type = 'password';
+    icon.className = 'fas fa-eye';
+  }
+}
+
+/* ── LOGIN ── */
+function login() {
+  const usuario  = document.getElementById('usuario').value.trim();
+  const pass     = document.getElementById('password').value;
+  const captcha  = document.getElementById('captchaInput').value.trim().toUpperCase();
+  const errorEl  = document.getElementById('errorMsg');
+  const errorTxt = document.getElementById('errorText');
+
+  errorEl.classList.remove('show');
+
+  if (!usuario || !pass) {
+    errorTxt.textContent = 'Ingrese su usuario y contraseña.';
+    errorEl.classList.add('show'); return;
+  }
+  if (captcha !== captchaCode) {
+    errorTxt.textContent = 'El código de verificación no es correcto.';
+    errorEl.classList.add('show');
+    refreshCaptcha(); return;
+  }
+
+  // Demo: accept any user/pass with correct captcha
+  const btn = document.querySelector('.btn-ingresar');
+  btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Verificando...';
+  btn.disabled  = true;
+  setTimeout(() => {
+    btn.innerHTML = '<i class="fas fa-check"></i> Acceso concedido';
+    btn.style.background = '#16a34a';
+    setTimeout(() => {
+      window.location.href = 'dashboard.html';
+    }, 1000);
+  }, 1200);
+}
+
+/* Enter key */
+document.addEventListener('keydown', e => { if (e.key === 'Enter') login(); });
+
+/* ── INIT ── */
+document.addEventListener('DOMContentLoaded', refreshCaptcha);
+</script>
+</body>
+</html>

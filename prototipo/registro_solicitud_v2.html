@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solicitar Publicación — El Peruano</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+  :root {
+    --ep-rojo:  #C8102E;
+    --ep-azul:  #003087;
+    --ep-verde: #1a7f4b;
+    --radio-on: #003087;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    background: #f0f2f5;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    font-size: 0.95rem;
+    color: #222;
+  }
+
+  /* ── Header ── */
+  .site-header {
+    background: var(--ep-azul);
+    padding: 12px 0;
+    border-bottom: 4px solid var(--ep-rojo);
+  }
+  .site-header .logo-text {
+    color: #fff;
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: .5px;
+  }
+  .site-header .logo-sub {
+    color: rgba(255,255,255,.7);
+    font-size: .75rem;
+  }
+
+  /* ── Contenedor central ── */
+  .form-wrapper {
+    max-width: 680px;
+    margin: 32px auto 60px;
+    padding: 0 16px;
+  }
+
+  /* ── Progreso ── */
+  .progress-bar-custom {
+    height: 4px;
+    background: #d0d7e2;
+    border-radius: 4px;
+    margin-bottom: 24px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--ep-azul);
+    border-radius: 4px;
+    transition: width .4s ease;
+  }
+
+  .steps-track {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+  }
+  .step-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+    cursor: default;
+  }
+  .step-item:not(:last-child)::after {
+    content: '';
+    flex: 1;
+    height: 2px;
+    background: #d0d7e2;
+    margin: 0 8px;
+    border-radius: 2px;
+  }
+  .step-num {
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    font-size: .82rem;
+    font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    border: 2px solid #c5cdd8;
+    color: #8898aa;
+    background: #fff;
+    transition: all .3s;
+  }
+  .step-item.active   .step-num { background: var(--ep-azul); border-color: var(--ep-azul); color: #fff; }
+  .step-item.done     .step-num { background: var(--ep-verde); border-color: var(--ep-verde); color: #fff; }
+  .step-label {
+    font-size: .78rem;
+    font-weight: 600;
+    color: #8898aa;
+    white-space: nowrap;
+  }
+  .step-item.active .step-label { color: var(--ep-azul); }
+  .step-item.done   .step-label { color: var(--ep-verde); }
+
+  /* ── Tarjeta de formulario ── */
+  .form-card {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.08);
+    overflow: hidden;
+  }
+  .form-card-head {
+    background: var(--ep-azul);
+    color: #fff;
+    padding: 18px 24px;
+  }
+  .form-card-head h4 { margin: 0; font-size: 1.05rem; font-weight: 700; }
+  .form-card-head p  { margin: 4px 0 0; font-size: .82rem; opacity: .8; }
+  .form-card-body    { padding: 24px; }
+  .form-card-foot {
+    padding: 16px 24px;
+    background: #f8f9fb;
+    border-top: 1px solid #eef0f3;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  /* ── Paneles del wizard ── */
+  .wiz-panel { display: none; }
+  .wiz-panel.active { display: block; }
+
+  /* ── Labels y campos ── */
+  label.field-label {
+    font-weight: 600;
+    font-size: .88rem;
+    margin-bottom: 4px;
+    display: block;
+    color: #334155;
+  }
+  .req { color: var(--ep-rojo); margin-left: 2px; }
+  .hint { font-size: .78rem; color: #6b7280; margin-top: 3px; }
+
+  .form-control, .form-select {
+    border-radius: 8px;
+    border-color: #cbd5e1;
+    font-size: .92rem;
+    padding: 9px 12px;
+  }
+  .form-control:focus, .form-select:focus {
+    border-color: var(--ep-azul);
+    box-shadow: 0 0 0 3px rgba(0,48,135,.12);
+  }
+
+  /* ── Sección separadora ── */
+  .field-group-title {
+    font-size: .78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .8px;
+    color: #64748b;
+    margin: 20px 0 12px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #e2e8f0;
+  }
+
+  /* ── Radio opciones tipo tarjeta ── */
+  .radio-cards { display: flex; gap: 10px; flex-wrap: wrap; }
+  .radio-card  {
+    flex: 1; min-width: 120px;
+    border: 2px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 12px 14px;
+    cursor: pointer;
+    transition: all .2s;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    user-select: none;
+  }
+  .radio-card:hover { border-color: #93c5fd; background: #f0f7ff; }
+  .radio-card.selected { border-color: var(--ep-azul); background: #eff6ff; }
+  .radio-card input[type=radio] { display: none; }
+  .radio-card .rc-icon { font-size: 1.3rem; color: #94a3b8; transition: color .2s; }
+  .radio-card.selected .rc-icon { color: var(--ep-azul); }
+  .radio-card .rc-label { font-size: .88rem; font-weight: 600; color: #475569; }
+  .radio-card.selected .rc-label { color: var(--ep-azul); }
+
+  /* ── Toggle Sí/No ── */
+  .toggle-pair { display: flex; gap: 8px; }
+  .toggle-btn {
+    flex: 1;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 8px;
+    text-align: center;
+    cursor: pointer;
+    font-size: .88rem;
+    font-weight: 600;
+    color: #64748b;
+    transition: all .2s;
+    user-select: none;
+  }
+  .toggle-btn:hover { border-color: #93c5fd; }
+  .toggle-btn.selected-no  { border-color: #94a3b8; background: #f1f5f9; color: #475569; }
+  .toggle-btn.selected-yes { border-color: var(--ep-azul); background: #eff6ff; color: var(--ep-azul); }
+
+  /* ── Upload box ── */
+  .upload-area {
+    border: 2px dashed #cbd5e1;
+    border-radius: 10px;
+    padding: 20px 16px;
+    text-align: center;
+    background: #f8fafc;
+    cursor: pointer;
+    transition: all .2s;
+    position: relative;
+  }
+  .upload-area:hover, .upload-area.drag { border-color: var(--ep-azul); background: #eff6ff; }
+  .upload-area input[type=file] { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
+  .upload-area .up-icon { font-size: 1.6rem; color: #94a3b8; margin-bottom: 6px; }
+  .upload-area .up-text { font-size: .85rem; color: #475569; }
+  .upload-area .up-file { font-size: .8rem; color: var(--ep-azul); font-weight: 600; margin-top: 4px; }
+  .upload-area .up-formats { font-size: .75rem; color: #94a3b8; margin-top: 4px; }
+
+  /* ── Botones ── */
+  .btn-primary-ep {
+    background: var(--ep-azul);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 24px;
+    font-weight: 700;
+    font-size: .92rem;
+    cursor: pointer;
+    transition: background .2s;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-primary-ep:hover { background: #002070; color: #fff; }
+  .btn-secondary-ep {
+    background: transparent;
+    color: #64748b;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-weight: 600;
+    font-size: .88rem;
+    cursor: pointer;
+    transition: all .2s;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .btn-secondary-ep:hover { border-color: #94a3b8; color: #334155; }
+  .btn-success-ep {
+    background: var(--ep-verde);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 11px 28px;
+    font-weight: 700;
+    font-size: .95rem;
+    cursor: pointer;
+    transition: background .2s;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-success-ep:hover { background: #155e38; }
+  .btn-success-ep:disabled { background: #86b4a0; cursor: not-allowed; }
+
+  /* ── Resumen ── */
+  .resumen-bloque { background: #f8fafc; border-radius: 10px; padding: 16px; margin-bottom: 12px; }
+  .resumen-bloque h6 { font-size: .82rem; font-weight: 700; text-transform: uppercase; color: #64748b; letter-spacing: .6px; margin-bottom: 10px; }
+  .resumen-row { display: flex; gap: 8px; padding: 5px 0; border-bottom: 1px solid #e9edf2; font-size: .88rem; }
+  .resumen-row:last-child { border-bottom: none; }
+  .resumen-key { color: #64748b; min-width: 160px; flex-shrink: 0; }
+  .resumen-val { color: #1e293b; font-weight: 600; }
+
+  /* ── Checkbox aceptación ── */
+  .accept-box {
+    background: #f0f7ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 10px;
+    padding: 14px 16px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .accept-box input[type=checkbox] {
+    margin-top: 2px;
+    width: 18px; height: 18px;
+    accent-color: var(--ep-azul);
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+  .accept-box label { font-size: .85rem; color: #334155; cursor: pointer; }
+
+  /* ── Confirmación ── */
+  .confirm-screen { text-align: center; padding: 40px 24px; }
+  .confirm-screen .big-check { font-size: 4rem; color: var(--ep-verde); }
+  .confirm-screen h3 { color: var(--ep-verde); font-weight: 700; margin-top: 12px; }
+  .num-expediente {
+    display: inline-block;
+    background: #f0fdf4;
+    border: 2px solid #86efac;
+    border-radius: 10px;
+    padding: 10px 24px;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #15803d;
+    margin-top: 12px;
+    letter-spacing: .5px;
+  }
+
+  /* ── Info box ── */
+  .info-box-ep {
+    background: #fffbeb;
+    border-left: 4px solid #f59e0b;
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+    font-size: .83rem;
+    color: #78350f;
+    margin-bottom: 16px;
+  }
+  .info-box-ep i { margin-right: 6px; }
+
+  /* ── Responsive ── */
+  @media (max-width: 576px) {
+    .form-card-body { padding: 18px 16px; }
+    .form-card-head { padding: 14px 16px; }
+    .radio-cards { flex-direction: column; }
+    .step-label { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header class="site-header">
+  <div class="form-wrapper" style="margin-top:0;margin-bottom:0">
+    <div class="d-flex align-items-center gap-3">
+      <div style="width:36px;height:36px;background:#C8102E;border-radius:6px;display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff;font-size:1rem;flex-shrink:0;">EP</div>
+      <div>
+        <div class="logo-text">El Peruano</div>
+        <div class="logo-sub">Diario Oficial del Bicentenario</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Título de página -->
+<div class="form-wrapper" style="margin-bottom:0">
+  <div class="mt-4 mb-3">
+    <h2 style="font-size:1.3rem;font-weight:700;color:#1e293b;margin:0;">
+      <i class="fas fa-file-signature me-2" style="color:var(--ep-azul)"></i>
+      Solicitar publicación de aviso
+    </h2>
+    <p style="color:#64748b;font-size:.88rem;margin:4px 0 0;">Complete los tres pasos para enviar su solicitud.</p>
+  </div>
+
+  <!-- Progress -->
+  <div class="steps-track" id="stepsTrack">
+    <div class="step-item active" id="st1">
+      <div class="step-num" id="sn1">1</div>
+      <span class="step-label">Datos del aviso</span>
+    </div>
+    <div class="step-item" id="st2">
+      <div class="step-num" id="sn2">2</div>
+      <span class="step-label">Facturación</span>
+    </div>
+    <div class="step-item" id="st3">
+      <div class="step-num" id="sn3">3</div>
+      <span class="step-label">Confirmar y enviar</span>
+    </div>
+  </div>
+  <div class="progress-bar-custom">
+    <div class="progress-fill" id="progressFill" style="width:10%"></div>
+  </div>
+</div>
+
+<!-- WIZARD -->
+<div class="form-wrapper">
+
+  <!-- ══════════ PASO 1 ══════════ -->
+  <div class="wiz-panel active" id="panel1">
+    <div class="form-card">
+      <div class="form-card-head">
+        <h4><i class="fas fa-file-alt me-2"></i>Datos del aviso</h4>
+        <p>Cuéntenos sobre el aviso que desea publicar</p>
+      </div>
+      <div class="form-card-body">
+
+        <!-- Título -->
+        <div class="mb-3">
+          <label class="field-label">Título del aviso <span class="req">*</span></label>
+          <input type="text" class="form-control" id="TituloAviso" maxlength="200"
+                 placeholder="Ej: Convocatoria a Junta General de Accionistas">
+          <div class="hint">Ingrese una descripción breve del aviso a publicar.</div>
+        </div>
+
+        <!-- Soy agencia -->
+        <div class="mb-3">
+          <label class="field-label">¿Representa a una agencia de publicidad?</label>
+          <div class="toggle-pair">
+            <div class="toggle-btn selected-no" id="tbAgenciaNo" onclick="toggleAgencia(false)">
+              <i class="fas fa-user me-1"></i> No
+            </div>
+            <div class="toggle-btn" id="tbAgenciaSi" onclick="toggleAgencia(true)">
+              <i class="fas fa-building me-1"></i> Sí, soy agencia
+            </div>
+          </div>
+          <input type="hidden" id="EsAgencia" value="0">
+        </div>
+
+        <!-- Aviso gratuito -->
+        <div class="mb-3">
+          <label class="field-label">¿Es un aviso gratuito?</label>
+          <div class="toggle-pair">
+            <div class="toggle-btn selected-no" id="tbGratuitoNo" onclick="toggleGratuito(false)">
+              <i class="fas fa-times me-1"></i> No
+            </div>
+            <div class="toggle-btn" id="tbGratuitoSi" onclick="toggleGratuito(true)">
+              <i class="fas fa-check me-1"></i> Sí
+            </div>
+          </div>
+          <input type="hidden" id="EsGratuito" value="0">
+        </div>
+
+        <!-- Doc gratuidad -->
+        <div id="secGratuidad" style="display:none" class="mb-3">
+          <div class="info-box-ep">
+            <i class="fas fa-info-circle"></i>
+            Los avisos gratuitos requieren un documento que sustente la gratuidad.
+          </div>
+          <div class="row g-2">
+            <div class="col-5">
+              <label class="field-label">Tipo de documento <span class="req">*</span></label>
+              <select class="form-select" id="TipoDocGratuidad">
+                <option value="">Seleccione</option>
+                <option>Carta</option>
+                <option>Oficio</option>
+              </select>
+            </div>
+            <div class="col-3">
+              <label class="field-label">Número <span class="req">*</span></label>
+              <input type="text" class="form-control" id="NumDocGratuidad" maxlength="20">
+            </div>
+            <div class="col-2">
+              <label class="field-label">Año <span class="req">*</span></label>
+              <input type="text" class="form-control" id="AnioDocGratuidad" maxlength="4" placeholder="2026">
+            </div>
+            <div class="col-2">
+              <label class="field-label">Sigla</label>
+              <input type="text" class="form-control" id="SiglaDocGratuidad" maxlength="20">
+            </div>
+          </div>
+        </div>
+
+        <div class="field-group-title">Archivos adjuntos</div>
+
+        <!-- Archivo principal -->
+        <div class="mb-3">
+          <label class="field-label" id="lblPrincipal">
+            Texto del aviso (formato WORD o EXCEL) <span class="req">*</span>
+          </label>
+          <div class="upload-area" id="boxPrincipal">
+            <input type="file" id="ArchivoPrincipal" accept=".doc,.docx,.xls,.xlsx,.pdf"
+                   onchange="setFile('ArchivoPrincipal','filePrincipal','boxPrincipal')">
+            <div class="up-icon"><i class="fas fa-cloud-upload-alt"></i></div>
+            <div class="up-text">Haga clic para seleccionar un archivo</div>
+            <div class="up-file" id="filePrincipal">Ningún archivo seleccionado</div>
+            <div class="up-formats">WORD (.doc, .docx) o EXCEL (.xls, .xlsx) · Máx. 25 MB</div>
+          </div>
+        </div>
+
+        <!-- Archivo secundario -->
+        <div class="mb-3">
+          <label class="field-label">Aviso original (PDF o imagen) <span class="req">*</span></label>
+          <div class="upload-area" id="boxSecundario">
+            <input type="file" id="ArchivoSecundario" accept=".pdf,.jpg,.jpeg,.png"
+                   onchange="setFile('ArchivoSecundario','fileSecundario','boxSecundario')">
+            <div class="up-icon"><i class="fas fa-file-pdf"></i></div>
+            <div class="up-text">Haga clic para seleccionar el aviso original</div>
+            <div class="up-file" id="fileSecundario">Ningún archivo seleccionado</div>
+            <div class="up-formats">PDF, JPG o PNG · Máx. 25 MB</div>
+          </div>
+        </div>
+
+        <!-- Archivo anexo -->
+        <div class="mb-3">
+          <label class="field-label">Archivos complementarios <span style="font-weight:400;color:#94a3b8">(opcional)</span></label>
+          <div class="upload-area" id="boxAnexo">
+            <input type="file" id="ArchivoAnexo" multiple accept=".pdf,.jpg,.jpeg,.doc,.docx"
+                   onchange="setFile('ArchivoAnexo','fileAnexo','boxAnexo')">
+            <div class="up-icon"><i class="fas fa-paperclip"></i></div>
+            <div class="up-text">Puede adjuntar documentos adicionales</div>
+            <div class="up-file" id="fileAnexo">Ningún archivo seleccionado</div>
+            <div class="up-formats">PDF, JPG o WORD · Puede seleccionar varios · Máx. 25 MB c/u</div>
+          </div>
+        </div>
+
+        <!-- Observaciones -->
+        <div class="mb-1">
+          <label class="field-label">Observaciones <span style="font-weight:400;color:#94a3b8">(opcional)</span></label>
+          <textarea class="form-control" id="Observaciones" rows="2" maxlength="500"
+                    placeholder="Indique alguna indicación especial para la publicación..."></textarea>
+          <div class="hint">Máximo 500 caracteres.</div>
+        </div>
+
+      </div>
+      <div class="form-card-foot">
+        <span style="font-size:.82rem;color:#94a3b8">Paso 1 de 3</span>
+        <button class="btn-primary-ep" onclick="irA(2)">
+          Continuar <i class="fas fa-arrow-right"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ PASO 2 ══════════ -->
+  <div class="wiz-panel" id="panel2">
+    <div class="form-card">
+      <div class="form-card-head" style="background:#1d4ed8">
+        <h4><i class="fas fa-receipt me-2"></i>Datos de facturación</h4>
+        <p>Información para la emisión de su comprobante de pago</p>
+      </div>
+      <div class="form-card-body">
+
+        <!-- Tipo comprobante y forma de pago -->
+        <div class="mb-3">
+          <label class="field-label">¿Qué tipo de comprobante necesita? <span class="req">*</span></label>
+          <div class="radio-cards">
+            <label class="radio-card" id="rcFactura" onclick="selComprobante('F',this)">
+              <input type="radio" name="comprobante" value="F">
+              <i class="fas fa-file-invoice-dollar rc-icon"></i>
+              <div>
+                <div class="rc-label">Factura</div>
+                <div style="font-size:.75rem;color:#94a3b8">Con RUC</div>
+              </div>
+            </label>
+            <label class="radio-card" id="rcBoleta" onclick="selComprobante('B',this)">
+              <input type="radio" name="comprobante" value="B">
+              <i class="fas fa-receipt rc-icon"></i>
+              <div>
+                <div class="rc-label">Boleta</div>
+                <div style="font-size:.75rem;color:#94a3b8">Con DNI</div>
+              </div>
+            </label>
+          </div>
+          <input type="hidden" id="TipoComprobante">
+        </div>
+
+        <div class="row g-3 mb-3">
+          <div class="col-6">
+            <label class="field-label">Forma de pago <span class="req">*</span></label>
+            <select class="form-select" id="FormaPago">
+              <option value="">Seleccione</option>
+              <option value="CO">Contado</option>
+              <option value="CR">Crédito</option>
+            </select>
+          </div>
+          <div class="col-6">
+            <label class="field-label">Localidad <span class="req">*</span></label>
+            <select class="form-select" id="Localidad">
+              <option value="">Seleccione</option>
+              <option>Lima</option>
+              <option>Arequipa</option>
+              <option>Trujillo</option>
+              <option>Cusco</option>
+              <option>Piura</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="field-label">Descripción de la solicitud</label>
+          <input type="text" class="form-control" id="DescSolicitud" maxlength="255"
+                 placeholder="Ej: Publicación de convocatoria a asamblea general">
+        </div>
+
+        <div class="field-group-title">Datos del cliente</div>
+
+        <!-- Tipo persona -->
+        <div class="mb-3">
+          <label class="field-label">Tipo de persona <span class="req">*</span></label>
+          <div class="radio-cards">
+            <label class="radio-card" onclick="selPersona('PN',this)">
+              <input type="radio" name="tipoPersona" value="PN">
+              <i class="fas fa-user rc-icon"></i>
+              <div class="rc-label">Natural</div>
+            </label>
+            <label class="radio-card" onclick="selPersona('PJ',this)">
+              <input type="radio" name="tipoPersona" value="PJ">
+              <i class="fas fa-building rc-icon"></i>
+              <div class="rc-label">Jurídica</div>
+            </label>
+            <label class="radio-card" onclick="selPersona('IG',this)">
+              <input type="radio" name="tipoPersona" value="IG">
+              <i class="fas fa-landmark rc-icon"></i>
+              <div class="rc-label">Institución</div>
+            </label>
+          </div>
+          <input type="hidden" id="TipoPersona">
+        </div>
+
+        <!-- Documento -->
+        <div class="row g-3 mb-3">
+          <div class="col-5">
+            <label class="field-label">Tipo de documento <span class="req">*</span></label>
+            <select class="form-select" id="TipoDocumento">
+              <option value="">Seleccione</option>
+              <option value="DNI">DNI</option>
+              <option value="RUC">RUC</option>
+              <option value="CE">Carné de Extranjería</option>
+              <option value="PAS">Pasaporte</option>
+            </select>
+          </div>
+          <div class="col-7">
+            <label class="field-label">Número de documento <span class="req">*</span></label>
+            <div class="input-group">
+              <input type="text" class="form-control" id="NumeroDocumento" maxlength="20"
+                     placeholder="Ingrese número">
+              <button class="btn btn-outline-secondary" type="button" title="Buscar datos" onclick="buscarDatos()">
+                <i class="fas fa-search"></i>
+              </button>
+            </div>
+            <div class="hint">Haga clic en <i class="fas fa-search"></i> para autocompletar sus datos.</div>
+          </div>
+        </div>
+
+        <!-- Persona natural -->
+        <div id="secPN">
+          <div class="row g-3 mb-3">
+            <div class="col-6">
+              <label class="field-label">Nombres <span class="req">*</span></label>
+              <input type="text" class="form-control" id="Nombres" maxlength="150">
+            </div>
+            <div class="col-6">
+              <label class="field-label">Apellidos <span class="req">*</span></label>
+              <input type="text" class="form-control" id="Apellidos" maxlength="150">
+            </div>
+          </div>
+        </div>
+
+        <!-- Persona jurídica -->
+        <div id="secPJ" style="display:none">
+          <div class="mb-3">
+            <label class="field-label">Razón social <span class="req">*</span></label>
+            <input type="text" class="form-control" id="RazonSocial" maxlength="255"
+                   placeholder="Nombre de la empresa o institución">
+          </div>
+        </div>
+
+        <!-- Dirección -->
+        <div class="mb-3">
+          <label class="field-label">Dirección <span class="req">*</span></label>
+          <input type="text" class="form-control" id="Direccion" maxlength="255"
+                 placeholder="Calle, número, urbanización">
+        </div>
+
+        <div class="row g-3 mb-1">
+          <div class="col-md-4 col-6">
+            <label class="field-label">Departamento <span class="req">*</span></label>
+            <select class="form-select" id="Departamento" onchange="cargarProv()">
+              <option value="">Seleccione</option>
+              <option>Lima</option>
+              <option>Arequipa</option>
+              <option>La Libertad</option>
+              <option>Cusco</option>
+              <option>Piura</option>
+            </select>
+          </div>
+          <div class="col-md-4 col-6">
+            <label class="field-label">Provincia <span class="req">*</span></label>
+            <select class="form-select" id="Provincia" onchange="cargarDist()">
+              <option value="">Seleccione</option>
+            </select>
+          </div>
+          <div class="col-md-4 col-12">
+            <label class="field-label">Distrito <span class="req">*</span></label>
+            <select class="form-select" id="Distrito">
+              <option value="">Seleccione</option>
+            </select>
+          </div>
+        </div>
+
+      </div>
+      <div class="form-card-foot">
+        <button class="btn-secondary-ep" onclick="irA(1)">
+          <i class="fas fa-arrow-left"></i> Volver
+        </button>
+        <button class="btn-primary-ep" onclick="irA(3)">
+          Continuar <i class="fas fa-arrow-right"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ PASO 3 ══════════ -->
+  <div class="wiz-panel" id="panel3">
+    <div class="form-card">
+      <div class="form-card-head" style="background:#15803d">
+        <h4><i class="fas fa-clipboard-check me-2"></i>Confirmar y enviar</h4>
+        <p>Revise su solicitud antes de enviarla</p>
+      </div>
+      <div class="form-card-body">
+
+        <div class="resumen-bloque">
+          <h6><i class="fas fa-file-alt me-2" style="color:#6366f1"></i>Datos del aviso</h6>
+          <div class="resumen-row">
+            <span class="resumen-key">Título</span>
+            <span class="resumen-val" id="r_titulo">—</span>
+          </div>
+          <div class="resumen-row">
+            <span class="resumen-key">Es agencia</span>
+            <span class="resumen-val" id="r_agencia">No</span>
+          </div>
+          <div class="resumen-row">
+            <span class="resumen-key">Es gratuito</span>
+            <span class="resumen-val" id="r_gratuito">No</span>
+          </div>
+          <div class="resumen-row">
+            <span class="resumen-key">Archivo principal</span>
+            <span class="resumen-val" id="r_arch1">—</span>
+          </div>
+          <div class="resumen-row">
+            <span class="resumen-key">Aviso original</span>
+            <span class="resumen-val" id="r_arch2">—</span>
+          </div>
+        </div>
+
+        <div class="resumen-bloque">
+          <h6><i class="fas fa-receipt me-2" style="color:#f59e0b"></i>Facturación</h6>
+          <div class="resumen-row">
+            <span class="resumen-key">Comprobante</span>
+            <span class="resumen-val" id="r_comprobante">—</span>
+          </div>
+          <div class="resumen-row">
+            <span class="resumen-key">Forma de pago</span>
+            <span class="resumen-val" id="r_pago">—</span>
+          </div>
+          <div class="resumen-row">
+            <span class="resumen-key">Localidad</span>
+            <span class="resumen-val" id="r_localidad">—</span>
+          </div>
+          <div class="resumen-row">
+            <span class="resumen-key">Cliente</span>
+            <span class="resumen-val" id="r_cliente">—</span>
+          </div>
+          <div class="resumen-row">
+            <span class="resumen-key">Documento</span>
+            <span class="resumen-val" id="r_doc">—</span>
+          </div>
+          <div class="resumen-row">
+            <span class="resumen-key">Dirección</span>
+            <span class="resumen-val" id="r_dir">—</span>
+          </div>
+        </div>
+
+        <!-- Aceptación -->
+        <div class="accept-box mb-2">
+          <input type="checkbox" id="chkAcepto">
+          <label for="chkAcepto">
+            Declaro que la información es verídica y que el contenido del aviso es de mi entera responsabilidad.
+            Acepto los <a href="#" style="color:var(--ep-azul);font-weight:600">Términos y Condiciones</a> del servicio.
+          </label>
+        </div>
+
+      </div>
+      <div class="form-card-foot">
+        <button class="btn-secondary-ep" onclick="irA(2)">
+          <i class="fas fa-arrow-left"></i> Volver
+        </button>
+        <button class="btn-success-ep" id="btnEnviar" onclick="enviar()">
+          <i class="fas fa-paper-plane"></i> Enviar solicitud
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ CONFIRMACIÓN ══════════ -->
+  <div class="wiz-panel" id="panelOk">
+    <div class="form-card">
+      <div class="confirm-screen">
+        <div class="big-check"><i class="fas fa-check-circle"></i></div>
+        <h3>¡Solicitud enviada!</h3>
+        <p style="color:#64748b;max-width:400px;margin:8px auto 0;font-size:.92rem;">
+          Su solicitud ha sido registrada exitosamente.<br>
+          Le enviaremos la confirmación a su correo electrónico.
+        </p>
+        <div class="num-expediente">
+          Número de expediente: <span id="nroExp">SP-2026-00124</span>
+        </div>
+        <div class="mt-4 d-flex justify-content-center gap-3 flex-wrap">
+          <button class="btn-primary-ep" onclick="location.reload()">
+            <i class="fas fa-plus"></i> Nueva solicitud
+          </button>
+          <button class="btn-secondary-ep">
+            <i class="fas fa-list"></i> Mis solicitudes
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /form-wrapper -->
+
+<script>
+let paso = 1;
+const progreso = { 1: 15, 2: 55, 3: 90 };
+
+function irA(destino) {
+  if (destino > paso && !validar(paso)) return;
+
+  document.getElementById('panel' + paso).classList.remove('active');
+  marcarStep(paso, 'done');
+
+  paso = destino;
+  document.getElementById('panel' + paso).classList.add('active');
+  marcarStep(paso, 'active');
+  document.getElementById('progressFill').style.width = progreso[paso] + '%';
+
+  if (paso === 3) cargarResumen();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function marcarStep(n, estado) {
+  const el = document.getElementById('st' + n);
+  const sn = document.getElementById('sn' + n);
+  el.classList.remove('active','done');
+  el.classList.add(estado);
+  if (estado === 'done') sn.innerHTML = '<i class="fas fa-check" style="font-size:.65rem"></i>';
+}
+
+// ── Validaciones ──
+function validar(p) {
+  if (p === 1) {
+    if (!document.getElementById('TituloAviso').value.trim())
+      return alerta('Ingrese el título del aviso.');
+    if (!document.getElementById('ArchivoPrincipal').files.length)
+      return alerta('Adjunte el texto del aviso (archivo principal).');
+    if (!document.getElementById('ArchivoSecundario').files.length)
+      return alerta('Adjunte el aviso original en PDF o imagen.');
+  }
+  if (p === 2) {
+    if (!document.getElementById('TipoComprobante').value)
+      return alerta('Seleccione el tipo de comprobante.');
+    if (!document.getElementById('FormaPago').value)
+      return alerta('Seleccione la forma de pago.');
+    if (!document.getElementById('TipoDocumento').value)
+      return alerta('Seleccione el tipo de documento.');
+    if (!document.getElementById('NumeroDocumento').value.trim())
+      return alerta('Ingrese el número de documento.');
+    if (!document.getElementById('Localidad').value)
+      return alerta('Seleccione la localidad.');
+  }
+  return true;
+}
+
+function alerta(msg) {
+  // Muestra un mensaje tipo toast (simple)
+  let t = document.getElementById('toast-ep');
+  if (!t) {
+    t = document.createElement('div');
+    t.id = 'toast-ep';
+    t.style.cssText = 'position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#1e293b;color:#fff;padding:12px 20px;border-radius:10px;font-size:.88rem;z-index:9999;box-shadow:0 4px 12px rgba(0,0,0,.2);max-width:320px;text-align:center;';
+    document.body.appendChild(t);
+  }
+  t.textContent = msg;
+  t.style.display = 'block';
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => t.style.display = 'none', 3000);
+  return false;
+}
+
+// ── Toggle agencia / gratuito ──
+function toggleAgencia(si) {
+  document.getElementById('EsAgencia').value = si ? '1' : '0';
+  document.getElementById('tbAgenciaSi').className = 'toggle-btn ' + (si ? 'selected-yes' : '');
+  document.getElementById('tbAgenciaNo').className = 'toggle-btn ' + (!si ? 'selected-no' : '');
+  const lbl = document.getElementById('lblPrincipal');
+  lbl.innerHTML = si
+    ? 'Arte del aviso en PDF <span class="req">*</span>'
+    : 'Texto del aviso (WORD o EXCEL) <span class="req">*</span>';
+}
+
+function toggleGratuito(si) {
+  document.getElementById('EsGratuito').value = si ? '1' : '0';
+  document.getElementById('tbGratuitoSi').className = 'toggle-btn ' + (si ? 'selected-yes' : '');
+  document.getElementById('tbGratuitoNo').className = 'toggle-btn ' + (!si ? 'selected-no' : '');
+  document.getElementById('secGratuidad').style.display = si ? 'block' : 'none';
+}
+
+// ── Tipo comprobante ──
+function selComprobante(val, el) {
+  document.querySelectorAll('.radio-card').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  document.getElementById('TipoComprobante').value = val;
+}
+
+// ── Tipo persona ──
+function selPersona(val, el) {
+  document.querySelectorAll('[name=tipoPersona]').closest?.('.radio-card');
+  document.querySelectorAll('#panel2 .radio-card').forEach(c => c.classList.remove('selected'));
+  // Mantener comprobante seleccionado
+  const comp = document.getElementById('TipoComprobante').value;
+  if (comp === 'F') document.getElementById('rcFactura').classList.add('selected');
+  if (comp === 'B') document.getElementById('rcBoleta').classList.add('selected');
+  el.classList.add('selected');
+  document.getElementById('TipoPersona').value = val;
+  document.getElementById('secPN').style.display = (val === 'PN') ? 'block' : 'none';
+  document.getElementById('secPJ').style.display = (val !== 'PN') ? 'block' : 'none';
+}
+
+// ── Archivos ──
+function setFile(inputId, labelId, boxId) {
+  const files = document.getElementById(inputId).files;
+  const label = document.getElementById(labelId);
+  const box   = document.getElementById(boxId);
+  if (files.length) {
+    const nombres = Array.from(files).map(f => f.name).join(', ');
+    label.textContent = nombres;
+    box.style.borderColor = '#22c55e';
+    box.style.background  = '#f0fdf4';
+  } else {
+    label.textContent = 'Ningún archivo seleccionado';
+    box.style.borderColor = '';
+    box.style.background  = '';
+  }
+}
+
+// ── Búsqueda simulada ──
+function buscarDatos() {
+  const num = document.getElementById('NumeroDocumento').value.trim();
+  if (!num) return alerta('Ingrese un número de documento para buscar.');
+  document.getElementById('Nombres').value   = 'Juan Carlos';
+  document.getElementById('Apellidos').value = 'Pérez García';
+  document.getElementById('Direccion').value = 'Av. Abancay 251, Lima';
+  alerta('Datos encontrados y completados automáticamente.');
+}
+
+// ── Resumen ──
+function cargarResumen() {
+  const v = id => (document.getElementById(id)?.value || '').trim() || '—';
+  const f = id => { const files = document.getElementById(id)?.files; return files?.length ? files[0].name : '—'; };
+  const selText = id => { const s = document.getElementById(id); return s?.selectedIndex > 0 ? s.options[s.selectedIndex].text : '—'; };
+
+  document.getElementById('r_titulo').textContent    = v('TituloAviso');
+  document.getElementById('r_agencia').textContent   = document.getElementById('EsAgencia').value === '1' ? 'Sí' : 'No';
+  document.getElementById('r_gratuito').textContent  = document.getElementById('EsGratuito').value === '1' ? 'Sí' : 'No';
+  document.getElementById('r_arch1').textContent     = f('ArchivoPrincipal');
+  document.getElementById('r_arch2').textContent     = f('ArchivoSecundario');
+  document.getElementById('r_comprobante').textContent = document.getElementById('TipoComprobante').value === 'F' ? 'Factura' : document.getElementById('TipoComprobante').value === 'B' ? 'Boleta' : '—';
+  document.getElementById('r_pago').textContent      = selText('FormaPago');
+  document.getElementById('r_localidad').textContent = selText('Localidad');
+  const tp = document.getElementById('TipoPersona').value;
+  const nombre = tp === 'PN'
+    ? (v('Nombres') + ' ' + v('Apellidos')).trim()
+    : v('RazonSocial');
+  document.getElementById('r_cliente').textContent = nombre || '—';
+  document.getElementById('r_doc').textContent     = selText('TipoDocumento') + ' · ' + v('NumeroDocumento');
+  document.getElementById('r_dir').textContent     = v('Direccion');
+}
+
+// ── Enviar ──
+function enviar() {
+  if (!document.getElementById('chkAcepto').checked)
+    return alerta('Debe aceptar los Términos y Condiciones para continuar.');
+
+  const btn = document.getElementById('btnEnviar');
+  btn.disabled = true;
+  btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Enviando...';
+
+  setTimeout(() => {
+    document.getElementById('panel3').classList.remove('active');
+    document.getElementById('panelOk').classList.add('active');
+    document.getElementById('progressFill').style.width = '100%';
+    ['st1','st2','st3'].forEach(id => {
+      document.getElementById(id).classList.remove('active');
+      document.getElementById(id).classList.add('done');
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, 1800);
+}
+
+// ── Ubigeo simulado ──
+function cargarProv() {
+  document.getElementById('Provincia').innerHTML =
+    '<option value="">Seleccione</option><option>Provincia 1</option><option>Provincia 2</option>';
+  document.getElementById('Distrito').innerHTML =
+    '<option value="">Seleccione</option>';
+}
+function cargarDist() {
+  document.getElementById('Distrito').innerHTML =
+    '<option value="">Seleccione</option><option>Distrito 1</option><option>Distrito 2</option>';
+}
+</script>
+</body>
+</html>
